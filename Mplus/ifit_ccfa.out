@@ -1,0 +1,729 @@
+Mplus VERSION 8.3
+MUTHEN & MUTHEN
+07/08/2026   1:08 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Your title goes here
+  DATA:
+    FILE = "Mplus/ifit_new.dat";
+  VARIABLE:
+  NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+       upset guilt scare hosti irrit asham nervo jitte afrai;
+  MISSING=.;
+
+  USEVARIABLES = inter excit enthu inspi;
+  !Use four variables in the model;
+  TINTERVAL= day(1);
+  !define the interval between meausurement occasions as 1 day;
+  !this adds missing values when a day is missing.
+  CLUSTER= ID day;
+
+  ANALYSIS:
+  !Use Bayesian estimation;
+  ESTIMATOR=BAYES;
+  !Fit a cross-classified random effect model;
+  TYPE= CROSSCLASSIFIED RANDOM;
+  !Optional code to use more processors to speed up estimation;
+  PROCESSORS = 4;
+  CHAINS = 4;
+  !Run at least 2500 iterations of MCMC;
+  BITERATIONS = (2500);
+
+
+  MODEL:
+
+  !Within-person model;
+  %WITHIN%
+  !four variables load on APA;
+  !s1-s4 are random effects for the factor loadings to be used in the Between-Level model;
+  s1-s4|v1 BY inter excit enthu inspi;
+  !The variance of vitality is set to 1;
+  v1@1;
+
+  !Between-Time Model;
+  %BETWEEN day%
+  !Estimate the between-time variance of the vitality factor;
+  v1;
+  !Estimate the between-time variance in the factor loadings;
+  s1-s4;
+  !Estimate the fixed effect of the factor loadings;
+  !This only needs to appear in one of the BETWEEN models;
+  [s1-s4];
+  !Estimate the between-time variance in the item intercepts;
+  inter excit enthu inspi;
+
+  !Between-person model;
+  %BETWEEN ID%
+  !Estimate the between-person variance of the vitality factor;
+  v1;
+  !Estimate the between-person variance in the factor loadings;
+  s1-s4;
+  !factor loading fixed effects already estimated and can be shared across the whole model;
+  !Set factor loading means to 0 to avoid re-estimating them;
+  [s1-s4@0];
+  !Estimate the between-person variance in the item intercepts;
+  inter excit enthu inspi;
+
+
+
+  OUTPUT: TECH8;
+
+
+
+
+*** WARNING
+  Data set contains cases with missing on all variables.
+  These cases were not included in the analysis.
+  Number of cases with missing on all variables:  1837
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Your title goes here
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                       15226
+
+Number of dependent variables                                    4
+Number of independent variables                                  0
+Number of continuous latent variables                            5
+
+Observed dependent variables
+
+  Continuous
+   INTER       EXCIT       ENTHU       INSPI
+
+Continuous latent variables
+   V1          S1          S2          S3          S4
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                    BAYES
+Specifications for Bayesian Estimation
+  Point estimate                                            MEDIAN
+  Number of Markov chain Monte Carlo (MCMC) chains               4
+  Random seed for the first chain                                0
+  Starting value information                           UNPERTURBED
+  Algorithm used for Markov chain Monte Carlo           GIBBS(PX1)
+  Convergence criterion                                  0.500D-01
+  Maximum number of iterations                               50000
+  K-th iteration used for thinning                               1
+
+Input data file(s)
+  Mplus/ifit_new.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Cluster information for DAY
+
+       Number of clusters                      100
+
+       Size (s)    Cluster ID with Size s
+
+        126        48
+        127        53
+        133        2
+        143        89 60
+        144        17
+        145        86
+        146        47 95 87 52 39
+        147        32 96 46 97
+        148        25 45 20
+        149        33 61 81 37 98 43 94 10
+        150        85 91 26 88 51 75 40
+        151        31 12 15 55 11 38 72 30
+        152        24 34 36 19 14 80 8 9 54
+        153        76 18 68
+        154        69 13 73 58 100 3 4 93 62 44
+        155        1 22 29 74 16 21 59
+        156        92 23 5 41 56 42
+        157        6
+        158        49 28 79 99 90 65 67
+        159        78 64 50 71 82 83 27
+        160        35 70 77
+        161        63 66
+        162        7 57
+        163        84
+
+     Cluster information for ID
+
+       Number of clusters                      171
+
+       Size (s)    Cluster ID with Size s
+
+         50        58
+         51        80
+         52        115
+         54        206
+         55        8
+         56        46 17
+         58        9
+         59        2
+         60        162
+         61        95
+         62        7 145 88 239
+         64        16
+         67        6
+         69        101
+         70        174
+         71        205
+         73        120
+         75        10 203
+         76        48 1
+         77        189
+         79        132 231 160
+         80        211 43
+         81        237 177
+         82        94 186 114
+         83        222 65 169 51 20 52
+         84        229 173 137
+         85        15
+         86        148 199 225 64
+         87        142 12 125 133
+         88        68 201
+         89        44 226 228 28 85 149
+         90        209 116 42
+         91        127 167 202 104
+         92        47 29 81 232
+         93        152 153 151 217
+         94        170 195 155 158 184
+         95        128 110 207 157 181 220 121
+         96        41 34 154 100 111 60 176 204 13 14 138 27 183 36 3 139
+                   106 219 23 33
+         97        32 4 188 40 171 92 24 73 53 38 236 168 25 26
+         98        91 69 70 163 194 72 197 98 55 83 67 107 108 134 208
+                   11 109 31 35 37
+         99        185 140 102 190 191 30 164 221 166 224 198 178 96 182
+                   50 39
+        100        97 82 150 165 136 49 75 123 54 105 143 113
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+     Number of missing data patterns             3
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          1.000         1.000
+ ENTHU          1.000         1.000         1.000
+ INSPI          1.000         1.000         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     INTER                51.763      -0.318       0.000    2.23%      26.000     50.000     53.000
+           15226.000     710.911      -0.736     100.000    0.85%      61.000     76.000
+     EXCIT                48.145      -0.133       0.000    3.25%      19.000     44.000     51.000
+           15226.000     806.425      -1.010     100.000    0.79%      58.000     75.000
+     ENTHU                49.037      -0.195       0.000    2.79%      21.000     47.000     51.000
+           15222.000     766.459      -0.930     100.000    0.78%      59.000     75.000
+     INSPI                46.384      -0.068       0.000    3.45%      16.000     40.000     50.000
+           15225.000     804.353      -1.025     100.000    0.79%      54.000     73.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+     USE THE FBITERATIONS OPTION TO INCREASE THE NUMBER OF ITERATIONS BY A FACTOR
+     OF AT LEAST TWO TO CHECK CONVERGENCE AND THAT THE PSR VALUE DOES NOT INCREASE.
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                              30
+
+Information Criteria
+
+          Deviance (DIC)                       502637.964
+          Estimated Number of Parameters (pD)    1587.356
+
+
+
+MODEL RESULTS
+
+                                Posterior  One-Tailed         95% C.I.
+                    Estimate       S.D.      P-Value   Lower 2.5%  Upper 2.5%  Significance
+
+Within Level
+
+ Variances
+    V1                 1.000       0.000      0.000       1.000       1.000
+
+ Residual Variances
+    INTER            154.258       2.282      0.000     149.872     158.791      *
+    EXCIT            152.980       2.624      0.000     147.831     158.284      *
+    ENTHU            111.907       2.384      0.000     107.302     116.458      *
+    INSPI            168.789       2.514      0.000     163.740     173.661      *
+
+Between DAY Level
+
+ Means
+    S1                11.084       0.522      0.000      10.019      12.070      *
+    S2                13.584       0.598      0.000      12.381      14.794      *
+    S3                13.407       0.578      0.000      12.171      14.384      *
+    S4                11.914       0.559      0.000      10.729      12.958      *
+
+ Variances
+    INTER              0.328       0.250      0.000       0.047       0.987      *
+    EXCIT              0.752       0.313      0.000       0.287       1.506      *
+    ENTHU              1.140       0.357      0.000       0.590       1.968      *
+    INSPI              0.477       0.284      0.000       0.076       1.181      *
+    V1                 0.022       0.005      0.000       0.014       0.033      *
+    S1                 5.709       1.215      0.000       3.815       8.463      *
+    S2                 4.929       1.253      0.000       2.972       7.796      *
+    S3                 4.258       1.028      0.000       2.591       6.593      *
+    S4                 5.864       1.276      0.000       3.875       8.852      *
+
+Between ID Level
+
+ Means
+    INTER             52.129       1.740      0.000      48.638      55.441      *
+    EXCIT             48.795       1.892      0.000      44.995      52.484      *
+    ENTHU             49.806       1.872      0.000      45.975      53.343      *
+    INSPI             47.067       1.840      0.000      43.440      50.498      *
+    S1                 0.000       0.000      1.000       0.000       0.000
+    S2                 0.000       0.000      1.000       0.000       0.000
+    S3                 0.000       0.000      1.000       0.000       0.000
+    S4                 0.000       0.000      1.000       0.000       0.000
+
+ Variances
+    INTER            466.573      64.451      0.000     359.859     609.393      *
+    EXCIT            523.749      74.877      0.000     398.531     692.614      *
+    ENTHU            523.675      75.801      0.000     402.158     700.085      *
+    INSPI            529.454      72.657      0.000     412.146     696.626      *
+    V1                 0.581       0.133      0.000       0.376       0.887      *
+    S1                33.758       4.300      0.000      26.435      43.669      *
+    S2                42.435       5.479      0.000      33.546      54.752      *
+    S3                42.736       5.403      0.000      33.925      55.123      *
+    S4                36.327       4.799      0.000      28.330      47.299      *
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR WITHIN
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              V1%W
+              ________
+ INTER              0
+ EXCIT              0
+ ENTHU              0
+ INSPI              0
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER              1
+ EXCIT              0             2
+ ENTHU              0             0             3
+ INSPI              0             0             0             4
+
+
+           ALPHA
+              V1%W
+              ________
+                    0
+
+
+           BETA
+              V1%W
+              ________
+ V1%W               0
+
+
+           PSI
+              V1%W
+              ________
+ V1%W               0
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN DAY
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ INTER              0             0             0             0             0
+ EXCIT              0             0             0             0             0
+ ENTHU              0             0             0             0             0
+ INSPI              0             0             0             0             0
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER              5
+ EXCIT              0             6
+ ENTHU              0             0             7
+ INSPI              0             0             0             8
+
+
+           ALPHA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+                    0             9            10            11            12
+
+
+           BETA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ V1%2a              0             0             0             0             0
+ S1%2a              0             0             0             0             0
+ S2%2a              0             0             0             0             0
+ S3%2a              0             0             0             0             0
+ S4%2a              0             0             0             0             0
+
+
+           PSI
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ V1%2a             13
+ S1%2a              0            14
+ S2%2a              0             0            15
+ S3%2a              0             0             0            16
+ S4%2a              0             0             0             0            17
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN ID
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                   18            19            20            21
+
+
+           LAMBDA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ INTER              0             0             0             0             0
+ EXCIT              0             0             0             0             0
+ ENTHU              0             0             0             0             0
+ INSPI              0             0             0             0             0
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER             22
+ EXCIT              0            23
+ ENTHU              0             0            24
+ INSPI              0             0             0            25
+
+
+           ALPHA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+                    0             0             0             0             0
+
+
+           BETA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ V1%2b              0             0             0             0             0
+ S1%2b              0             0             0             0             0
+ S2%2b              0             0             0             0             0
+ S3%2b              0             0             0             0             0
+ S4%2b              0             0             0             0             0
+
+
+           PSI
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ V1%2b             26
+ S1%2b              0            27
+ S2%2b              0             0            28
+ S3%2b              0             0             0            29
+ S4%2b              0             0             0             0            30
+
+
+     STARTING VALUES FOR WITHIN
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              V1%W
+              ________
+ INTER          0.000
+ EXCIT          0.000
+ ENTHU          0.000
+ INSPI          0.000
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER        355.455
+ EXCIT          0.000       403.212
+ ENTHU          0.000         0.000       383.230
+ INSPI          0.000         0.000         0.000       402.177
+
+
+           ALPHA
+              V1%W
+              ________
+                0.000
+
+
+           BETA
+              V1%W
+              ________
+ V1%W           0.000
+
+
+           PSI
+              V1%W
+              ________
+ V1%W           1.000
+
+
+     STARTING VALUES FOR BETWEEN DAY
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ INTER          0.000         0.000         0.000         0.000         0.000
+ EXCIT          0.000         0.000         0.000         0.000         0.000
+ ENTHU          0.000         0.000         0.000         0.000         0.000
+ INSPI          0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER        355.455
+ EXCIT          0.000       403.212
+ ENTHU          0.000         0.000       383.230
+ INSPI          0.000         0.000         0.000       402.177
+
+
+           ALPHA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+                0.000         1.000         1.000         1.000         1.000
+
+
+           BETA
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ V1%2a          0.000         0.000         0.000         0.000         0.000
+ S1%2a          0.000         0.000         0.000         0.000         0.000
+ S2%2a          0.000         0.000         0.000         0.000         0.000
+ S3%2a          0.000         0.000         0.000         0.000         0.000
+ S4%2a          0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              V1%2a         S1%2a         S2%2a         S3%2a         S4%2a
+              ________      ________      ________      ________      ________
+ V1%2a          1.000
+ S1%2a          0.000         1.000
+ S2%2a          0.000         0.000         1.000
+ S3%2a          0.000         0.000         0.000         1.000
+ S4%2a          0.000         0.000         0.000         0.000         1.000
+
+
+     STARTING VALUES FOR BETWEEN ID
+
+
+           NU
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+               51.763        48.145        49.037        46.384
+
+
+           LAMBDA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ INTER          0.000         0.000         0.000         0.000         0.000
+ EXCIT          0.000         0.000         0.000         0.000         0.000
+ ENTHU          0.000         0.000         0.000         0.000         0.000
+ INSPI          0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER        355.455
+ EXCIT          0.000       403.212
+ ENTHU          0.000         0.000       383.230
+ INSPI          0.000         0.000         0.000       402.177
+
+
+           ALPHA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           BETA
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ V1%2b          0.000         0.000         0.000         0.000         0.000
+ S1%2b          0.000         0.000         0.000         0.000         0.000
+ S2%2b          0.000         0.000         0.000         0.000         0.000
+ S3%2b          0.000         0.000         0.000         0.000         0.000
+ S4%2b          0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              V1%2b         S1%2b         S2%2b         S3%2b         S4%2b
+              ________      ________      ________      ________      ________
+ V1%2b          1.000
+ S1%2b          0.000         1.000
+ S2%2b          0.000         0.000         1.000
+ S3%2b          0.000         0.000         0.000         1.000
+ S4%2b          0.000         0.000         0.000         0.000         1.000
+
+
+
+     PRIORS FOR ALL PARAMETERS            PRIOR MEAN      PRIOR VARIANCE     PRIOR STD. DEV.
+
+     Parameter 1~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 2~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 3~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 4~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 5~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 6~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 7~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 8~IG(-1.000,0.000)          infinity            infinity            infinity
+     Parameter 9~N(0.000,infinity)           0.0000            infinity            infinity
+     Parameter 10~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 11~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 12~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 13~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 14~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 15~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 16~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 17~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 18~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 19~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 20~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 21~N(0.000,infinity)          0.0000            infinity            infinity
+     Parameter 22~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 23~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 24~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 25~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 26~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 27~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 28~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 29~IG(-1.000,0.000)         infinity            infinity            infinity
+     Parameter 30~IG(-1.000,0.000)         infinity            infinity            infinity
+
+
+TECHNICAL 8 OUTPUT
+
+
+   TECHNICAL 8 OUTPUT FOR BAYES ESTIMATION
+
+     CHAIN    BSEED
+     1        0
+     2        285380
+     3        253358
+     4        93468
+
+                     POTENTIAL       PARAMETER WITH
+     ITERATION    SCALE REDUCTION      HIGHEST PSR
+     100              1.658               26
+     200              1.547               26
+     300              1.483               8
+     400              1.314               8
+     500              1.221               11
+     600              1.337               11
+     700              1.471               26
+     800              1.736               26
+     900              1.637               26
+     1000             1.538               26
+     1100             1.404               26
+     1200             1.348               26
+     1300             1.347               26
+     1400             1.351               26
+     1500             1.306               26
+     1600             1.253               26
+     1700             1.211               16
+     1800             1.197               26
+     1900             1.202               26
+     2000             1.166               26
+     2100             1.130               26
+     2200             1.114               16
+     2300             1.126               16
+     2400             1.126               16
+     2500             1.121               16
+     2600             1.111               16
+     2700             1.100               16
+     2800             1.090               16
+     2900             1.089               16
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for multilevel analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  13:08:01
+        Ending Time:  13:56:41
+       Elapsed Time:  00:48:40
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

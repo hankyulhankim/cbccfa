@@ -1,0 +1,43 @@
+TITLE: Your title goes here
+DATA:
+  FILE = "Mplus/ifit.dat";
+VARIABLE: 
+NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+     upset guilt scare hosti irrit asham nervo jitte afrai; 
+MISSING=.;
+
+USEVARIABLES = inter excit enthu inspi;
+CLUSTER = ID;
+
+DEFINE:
+inter = inter/10;
+excit = excit/10;
+enthu = enthu/10;
+inspi = inspi/10;
+
+ANALYSIS:
+TYPE= twolevel;
+ESTIMATOR = MLR;
+
+MODEL:
+
+%WITHIN% 
+
+fw by inter@1
+      excit(1)
+      enthu(2)
+      inspi(3);
+
+%BETWEEN%            
+fb by inter@1
+      excit(1)
+      enthu(2)
+      inspi(3);
+
+excit@0;
+enthu@0;
+inspi@0;
+
+OUTPUT: SAMPSTAT STANDARDIZED MODINDICES(0);
+
+

@@ -1,0 +1,65 @@
+TITLE: Your title goes here
+DATA:
+  FILE = "Mplus/ifit.dat";
+VARIABLE: 
+NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+     upset guilt scare hosti irrit asham nervo jitte afrai; 
+MISSING=.;
+
+USEVARIABLES = inter excit enthu inspi;
+!Use four variables in the model;
+TINTERVAL= day(1);
+!define the interval between meausurement occasions as 1 day;
+!this adds missing values when a day is missing.
+CLUSTER= ID day;
+
+ANALYSIS:
+!Use Bayesian estimation;
+ESTIMATOR=BAYES;
+!Fit a cross-classified random effect model;
+TYPE= CROSSCLASSIFIED RANDOM;
+!Optional code to use more processors to speed up estimation;
+PROCESSORS = 4;
+CHAINS = 4;
+!Run at least 2500 iterations of MCMC;
+BITERATIONS = (2500);
+
+
+MODEL:
+
+!Within-person model;
+%WITHIN%
+!four variables load on APA;
+!s1-s4 are random effects for the factor loadings to be used in the Between-Level model;
+s1-s4|v1 BY inter excit enthu inspi;
+!The variance of vitality is set to 1;
+v1@1;
+
+!Between-Time Model;
+%BETWEEN day%
+!Estimate the between-time variance of the vitality factor;
+v1; 
+!Estimate the between-time variance in the factor loadings;
+s1-s4;
+!Estimate the fixed effect of the factor loadings;
+!This only needs to appear in one of the BETWEEN models;
+[s1-s4];
+!Estimate the between-time variance in the item intercepts;
+inter excit enthu inspi;
+
+!Between-person model;
+%BETWEEN ID%
+!Estimate the between-person variance of the vitality factor;
+v1;
+!Estimate the between-person variance in the factor loadings;
+s1-s4;
+!factor loading fixed effects already estimated and can be shared across the whole model;
+!Set factor loading means to 0 to avoid re-estimating them;
+[s1-s4@0];
+!Estimate the between-person variance in the item intercepts;
+inter excit enthu inspi;
+
+
+
+OUTPUT: TECH8;
+

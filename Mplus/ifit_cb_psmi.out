@@ -1,0 +1,563 @@
+Mplus VERSION 9.1
+MUTHEN & MUTHEN
+12/07/2026   1:58 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Your title goes here
+  DATA:
+    FILE = "Mplus/ifit.dat";
+  VARIABLE:
+  NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+       upset guilt scare hosti irrit asham nervo jitte afrai;
+  MISSING=.;
+
+  USEVARIABLES = inter excit enthu inspi;
+  CLUSTER = ID;
+
+  DEFINE:
+  inter = inter/10;
+  excit = excit/10;
+  enthu = enthu/10;
+  inspi = inspi/10;
+
+  ANALYSIS:
+  TYPE= twolevel;
+  ESTIMATOR = MLR;
+
+  MODEL:
+
+  %WITHIN%
+
+  fw by inter@1
+        excit(1)
+        enthu(2)
+        inspi(3);
+
+  %BETWEEN%
+  fb by inter@1
+        excit(1)
+        enthu(2)
+        inspi(3);
+
+  excit@0;
+  enthu@0;
+  inspi@0;
+
+  OUTPUT: SAMPSTAT STANDARDIZED MODINDICES(0);
+
+
+
+
+
+INPUT READING TERMINATED NORMALLY
+
+
+
+Your title goes here
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                       15226
+
+Number of dependent variables                                    4
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   INTER       EXCIT       ENTHU       INSPI
+
+Continuous latent variables
+   FW          FB
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  Mplus/ifit.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             3
+     Number of clusters                        171
+
+     Average cluster size       89.041
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     INTER        0.535      EXCIT        0.508      ENTHU        0.541
+     INSPI        0.549
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          1.000         1.000
+ ENTHU          1.000         1.000         1.000
+ INSPI          1.000         1.000         1.000         1.000
+
+
+SAMPLE STATISTICS
+
+NOTE:  The sample statistics for within and between refer to the
+       maximum-likelihood estimated within and between covariance
+       matrices, respectively.
+
+
+     ESTIMATED SAMPLE STATISTICS FOR WITHIN
+
+
+           Means
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           Covariances
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          3.299
+ EXCIT          1.906         3.970
+ ENTHU          1.939         2.401         3.517
+ INSPI          1.926         2.050         1.995         3.629
+
+
+           Correlations
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          0.527         1.000
+ ENTHU          0.569         0.642         1.000
+ INSPI          0.557         0.540         0.559         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR BETWEEN
+
+
+           Means
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+                5.202         4.840         4.934         4.661
+
+
+           Covariances
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          3.798
+ EXCIT          3.681         4.105
+ ENTHU          3.814         4.021         4.147
+ INSPI          3.881         4.061         4.117         4.422
+
+
+           Correlations
+              INTER         EXCIT         ENTHU         INSPI
+              ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          0.932         1.000
+ ENTHU          0.961         0.975         1.000
+ INSPI          0.947         0.953         0.961         1.000
+
+
+     MAXIMUM LOG-LIKELIHOOD VALUE FOR THE UNRESTRICTED (H1) MODEL IS -114654.438
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     INTER                 5.176      -0.318       0.000    2.23%       2.600      5.000      5.300
+           15226.000       7.109      -0.736      10.000    0.85%       6.100      7.600
+     EXCIT                 4.814      -0.133       0.000    3.25%       1.900      4.400      5.100
+           15226.000       8.064      -1.010      10.000    0.79%       5.800      7.500
+     ENTHU                 4.904      -0.195       0.000    2.79%       2.100      4.700      5.100
+           15222.000       7.665      -0.930      10.000    0.78%       5.900      7.500
+     INSPI                 4.638      -0.068       0.000    3.45%       1.600      4.000      5.000
+           15225.000       8.044      -1.025      10.000    0.79%       5.400      7.300
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       14
+
+Loglikelihood
+
+          H0 Value                     -115887.868
+          H0 Scaling Correction Factor      8.9804
+            for MLR
+          H1 Value                     -114654.438
+
+Information Criteria
+
+          Akaike (AIC)                  231803.736
+          Bayesian (BIC)                231910.566
+          Sample-Size Adjusted BIC      231866.075
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           2466.860*
+          Degrees of Freedom                    10
+          P-Value                           0.0000
+          Scaling Correction Factor      Undefined
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.127
+
+CFI/TLI
+
+          CFI                                0.679
+          TLI                                0.615
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           7669.341
+          Degrees of Freedom                    12
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.040
+          Value for Between                  0.031
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    INTER              1.000      0.000    999.000    999.000
+    EXCIT              1.100      0.020     56.176      0.000
+    ENTHU              1.106      0.019     59.307      0.000
+    INSPI              1.090      0.018     62.043      0.000
+
+ Variances
+    FW                 1.753      0.109     16.098      0.000
+
+ Residual Variances
+    INTER              1.551      0.092     16.780      0.000
+    EXCIT              1.827      0.105     17.467      0.000
+    ENTHU              1.365      0.087     15.638      0.000
+    INSPI              1.914      0.115     16.586      0.000
+
+Between Level
+
+ FB       BY
+    INTER              1.000      0.000    999.000    999.000
+    EXCIT              1.100      0.020     56.176      0.000
+    ENTHU              1.106      0.019     59.307      0.000
+    INSPI              1.090      0.018     62.043      0.000
+
+ Intercepts
+    INTER              5.201      0.150     34.703      0.000
+    EXCIT              4.841      0.156     31.079      0.000
+    ENTHU              4.931      0.157     31.475      0.000
+    INSPI              4.665      0.162     28.847      0.000
+
+ Variances
+    FB                 3.403      0.394      8.646      0.000
+
+ Residual Variances
+    INTER              0.301      0.047      6.417      0.000
+    EXCIT              0.000      0.000    999.000    999.000
+    ENTHU              0.000      0.000    999.000    999.000
+    INSPI              0.000      0.000    999.000    999.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.276E-04
+       (ratio of smallest to largest eigenvalue)
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    INTER              0.728      0.011     65.223      0.000
+    EXCIT              0.733      0.012     59.249      0.000
+    ENTHU              0.782      0.011     68.495      0.000
+    INSPI              0.722      0.010     69.314      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              0.469      0.016     28.844      0.000
+    EXCIT              0.463      0.018     25.513      0.000
+    ENTHU              0.389      0.018     21.807      0.000
+    INSPI              0.479      0.015     31.814      0.000
+
+Between Level
+
+ FB       BY
+    INTER              0.958      0.008    118.332      0.000
+    EXCIT              1.000      0.000  *********      0.000
+    ENTHU              1.000      0.000  *********      0.000
+    INSPI              1.000      0.000  *********      0.000
+
+ Intercepts
+    INTER              2.702      0.162     16.699      0.000
+    EXCIT              2.386      0.141     16.885      0.000
+    ENTHU              2.417      0.151     15.961      0.000
+    INSPI              2.319      0.139     16.730      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              0.081      0.016      5.241      0.000
+    EXCIT              0.000      0.000      9.564      0.000
+    ENTHU              0.000      0.000      9.311      0.000
+    INSPI              0.000      0.000      9.144      0.000
+
+
+STDY Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    INTER              0.728      0.011     65.223      0.000
+    EXCIT              0.733      0.012     59.249      0.000
+    ENTHU              0.782      0.011     68.495      0.000
+    INSPI              0.722      0.010     69.314      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              0.469      0.016     28.844      0.000
+    EXCIT              0.463      0.018     25.513      0.000
+    ENTHU              0.389      0.018     21.807      0.000
+    INSPI              0.479      0.015     31.814      0.000
+
+Between Level
+
+ FB       BY
+    INTER              0.958      0.008    118.332      0.000
+    EXCIT              1.000      0.000  *********      0.000
+    ENTHU              1.000      0.000  *********      0.000
+    INSPI              1.000      0.000  *********      0.000
+
+ Intercepts
+    INTER              2.702      0.162     16.699      0.000
+    EXCIT              2.386      0.141     16.885      0.000
+    ENTHU              2.417      0.151     15.961      0.000
+    INSPI              2.319      0.139     16.730      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              0.081      0.016      5.241      0.000
+    EXCIT              0.000      0.000      9.564      0.000
+    ENTHU              0.000      0.000      9.311      0.000
+    INSPI              0.000      0.000      9.144      0.000
+
+
+STD Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    INTER              1.324      0.041     32.195      0.000
+    EXCIT              1.457      0.045     32.482      0.000
+    ENTHU              1.464      0.044     33.278      0.000
+    INSPI              1.444      0.040     36.103      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              1.551      0.092     16.780      0.000
+    EXCIT              1.827      0.105     17.467      0.000
+    ENTHU              1.365      0.087     15.638      0.000
+    INSPI              1.914      0.115     16.586      0.000
+
+Between Level
+
+ FB       BY
+    INTER              1.845      0.107     17.292      0.000
+    EXCIT              2.029      0.106     19.128      0.000
+    ENTHU              2.040      0.110     18.621      0.000
+    INSPI              2.012      0.110     18.288      0.000
+
+ Intercepts
+    INTER              5.201      0.150     34.703      0.000
+    EXCIT              4.841      0.156     31.079      0.000
+    ENTHU              4.931      0.157     31.475      0.000
+    INSPI              4.665      0.162     28.847      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    INTER              0.301      0.047      6.417      0.000
+    EXCIT              0.000      0.000    999.000    999.000
+    ENTHU              0.000      0.000    999.000    999.000
+    INSPI              0.000      0.000    999.000    999.000
+
+
+R-SQUARE
+
+Within Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    INTER              0.531      0.016     32.612      0.000
+    EXCIT              0.537      0.018     29.624      0.000
+    ENTHU              0.611      0.018     34.248      0.000
+    INSPI              0.521      0.015     34.657      0.000
+
+Between Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    INTER              0.919      0.016     59.166      0.000
+    EXCIT              1.000      0.000   ********      0.000
+    ENTHU              1.000      0.000   ********      0.000
+    INSPI              1.000      0.000   ********      0.000
+
+
+MODEL MODIFICATION INDICES
+
+NOTE:  Modification indices for direct effects of observed dependent variables
+regressed on covariates may not be included.  To include these, request
+MODINDICES (ALL).
+
+Minimum M.I. value for printing the modification index     0.000
+
+                                   M.I.     E.P.C.  Std E.P.C.  StdYX E.P.C.
+
+Within Level
+
+BY Statements
+
+FW       BY INTER                  0.412    -0.017     -0.022       -0.012
+FW       BY EXCIT                 37.250     0.046      0.061        0.031
+FW       BY ENTHU                 18.151     0.029      0.038        0.020
+FW       BY INSPI                109.443    -0.080     -0.106       -0.053
+
+WITH Statements
+
+EXCIT    WITH INTER               71.485    -0.172     -0.172       -0.102
+ENTHU    WITH INTER               12.193    -0.069     -0.069       -0.047
+ENTHU    WITH EXCIT              404.294     0.438      0.438        0.277
+INSPI    WITH INTER              142.527     0.244      0.244        0.142
+INSPI    WITH EXCIT               50.754    -0.157     -0.157       -0.084
+INSPI    WITH ENTHU              167.795    -0.280     -0.280       -0.174
+
+Between Level
+
+BY Statements
+
+FB       BY INTER                  0.412     0.017      0.031        0.016
+FB       BY EXCIT                 37.152    -0.038     -0.070       -0.034
+FB       BY ENTHU                 18.050    -0.027     -0.049       -0.024
+FB       BY INSPI                109.006     0.064      0.118        0.059
+
+WITH Statements
+
+EXCIT    WITH INTER              133.851    -0.087     -0.087      -15.789
+ENTHU    WITH INTER               60.540     0.055      0.055        9.978
+ENTHU    WITH EXCIT              490.102    -0.041     -0.041     -409.358
+INSPI    WITH INTER               11.286     0.025      0.025        4.630
+INSPI    WITH EXCIT             2926.185    -0.113     -0.113     ********
+INSPI    WITH ENTHU             3514.961    -0.112     -0.112     ********
+
+Variances/Residual Variances
+
+EXCIT                           3800.672     0.195      0.195        0.047
+ENTHU                           3390.253     0.162      0.162        0.039
+INSPI                           8701.772     0.301      0.301        0.074
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for multilevel analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  13:58:31
+        Ending Time:  13:58:31
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2026 Muthen & Muthen

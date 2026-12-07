@@ -1,0 +1,16 @@
+TITLE: Your title goes here
+DATA:
+  FILE = "Mplus/ifit.dat";
+VARIABLE: 
+NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+     upset guilt scare hosti irrit asham nervo jitte afrai; 
+MISSING=.;
+
+USEVARIABLES = ID inter excit stron enthu proud inspi deter atten activ alert;
+CLUSTER = ID; 
+  
+ANALYSIS:
+  TYPE = TWOLEVEL EFA 1 3 1 3; 
+  ROTATION = GEOMIN; 
+
+OUTPUT: SAMPSTAT STANDARDIZED MODINDICES(0);

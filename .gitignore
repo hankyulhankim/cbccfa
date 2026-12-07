@@ -1,0 +1,7 @@
+# ---- Data (participant data should not go on GitHub) ----
+Data/
+*.csv
+*.sav
+
+
+

@@ -1,0 +1,4039 @@
+Mplus VERSION 9.1
+MUTHEN & MUTHEN
+12/07/2026   2:03 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Your title goes here
+  DATA:
+    FILE = "Mplus/ifit.dat";
+  VARIABLE:
+  NAMES = ID day inter excit stron enthu proud inspi deter atten activ alert distr
+       upset guilt scare hosti irrit asham nervo jitte afrai;
+  MISSING=.;
+
+  USEVARIABLES = ID inter excit stron enthu proud inspi deter atten activ alert;
+  CLUSTER = ID;
+
+  ANALYSIS:
+    TYPE = TWOLEVEL EFA 1 3 1 3;
+    ROTATION = GEOMIN;
+
+  OUTPUT: SAMPSTAT STANDARDIZED MODINDICES(0);
+
+
+
+*** WARNING in OUTPUT command
+  STANDARDIZED (STD, STDY, STDYX) options are not available for TYPE=EFA.
+  Request for STANDARDIZED options will be ignored.  Note that STANDARDIZED options
+  are available with the use of EFA factors (ESEM) declared in the MODEL command.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Your title goes here
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                       15226
+
+Number of dependent variables                                   10
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+
+Observed dependent variables
+
+  Continuous
+   INTER       EXCIT       STRON       ENTHU       PROUD       INSPI
+   DETER       ATTEN       ACTIV       ALERT
+
+Variables with special functions
+
+  Cluster variable      ID
+
+Estimator                                                       ML
+Rotation                                                    GEOMIN
+Row standardization                                    CORRELATION
+Type of rotation                                           OBLIQUE
+Epsilon value                                               Varies
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization Specifications for the Exploratory Factor Analysis
+Rotation Algorithm
+  Number of random starts                                       30
+  Maximum number of iterations                               10000
+  Derivative convergence criterion                       0.100D-04
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  Mplus/ifit.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             8
+     Number of clusters                        171
+
+     Average cluster size       89.041
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     INTER        0.535      EXCIT        0.508      STRON        0.585
+     ENTHU        0.541      PROUD        0.574      INSPI        0.549
+     DETER        0.497      ATTEN        0.549      ACTIV        0.424
+     ALERT        0.538
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          1.000         1.000
+ STRON          1.000         1.000         1.000
+ ENTHU          1.000         1.000         1.000         1.000
+ PROUD          1.000         1.000         1.000         1.000         1.000
+ INSPI          1.000         1.000         1.000         1.000         1.000
+ DETER          1.000         1.000         1.000         1.000         1.000
+ ATTEN          1.000         1.000         1.000         1.000         1.000
+ ACTIV          1.000         1.000         1.000         1.000         1.000
+ ALERT          1.000         1.000         1.000         1.000         1.000
+
+
+           Covariance Coverage
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          1.000
+ DETER          1.000         1.000
+ ATTEN          1.000         1.000         1.000
+ ACTIV          1.000         1.000         1.000         1.000
+ ALERT          1.000         1.000         1.000         1.000         1.000
+
+
+SAMPLE STATISTICS
+
+NOTE:  The sample statistics for within and between refer to the
+       maximum-likelihood estimated within and between covariance
+       matrices, respectively.
+
+
+     ESTIMATED SAMPLE STATISTICS FOR WITHIN
+
+
+           Means
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           Means
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           Covariances
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER        329.904
+ EXCIT        190.577       397.023
+ STRON        140.807       152.981       314.709
+ ENTHU        193.902       240.064       157.709       351.679
+ PROUD        150.967       186.788       159.422       180.575       350.109
+ INSPI        192.611       205.020       152.764       199.527       176.317
+ DETER        164.616       165.302       163.754       169.633       167.775
+ ATTEN        164.837       159.766       141.213       165.934       140.465
+ ACTIV        147.569       160.651       180.640       163.634       162.440
+ ALERT        143.702       136.792       129.719       141.065       121.212
+
+
+           Covariances
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI        362.918
+ DETER        179.333       361.499
+ ATTEN        154.269       150.360       313.558
+ ACTIV        153.543       164.756       133.790       396.577
+ ALERT        131.983       135.332       170.270       130.035       348.572
+
+
+           Correlations
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          0.527         1.000
+ STRON          0.437         0.433         1.000
+ ENTHU          0.569         0.642         0.474         1.000
+ PROUD          0.444         0.501         0.480         0.515         1.000
+ INSPI          0.557         0.540         0.452         0.558         0.495
+ DETER          0.477         0.436         0.485         0.476         0.472
+ ATTEN          0.513         0.453         0.450         0.500         0.424
+ ACTIV          0.408         0.405         0.511         0.438         0.436
+ ALERT          0.424         0.368         0.392         0.403         0.347
+
+
+           Correlations
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          1.000
+ DETER          0.495         1.000
+ ATTEN          0.457         0.447         1.000
+ ACTIV          0.405         0.435         0.379         1.000
+ ALERT          0.371         0.381         0.515         0.350         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR BETWEEN
+
+
+           Means
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               52.022        48.401        49.763        49.341        48.409
+
+
+           Means
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               46.618        53.562        52.717        50.585        51.156
+
+
+           Covariances
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER        380.034
+ EXCIT        368.131       410.363
+ STRON        371.439       388.568       443.612
+ ENTHU        381.426       402.059       393.036       414.689
+ PROUD        367.428       401.547       416.652       395.160       470.952
+ INSPI        388.123       406.013       400.609       411.718       411.781
+ DETER        352.239       346.846       359.375       361.103       362.557
+ ATTEN        350.611       343.064       355.358       354.269       357.795
+ ACTIV        286.137       294.890       322.240       300.242       303.800
+ ALERT        346.593       329.217       356.060       337.955       342.526
+
+
+           Covariances
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI        442.213
+ DETER        366.192       357.822
+ ATTEN        354.313       326.227       381.604
+ ACTIV        307.051       273.040       270.078       292.505
+ ALERT        343.621       316.324       377.074       266.189       405.338
+
+
+           Correlations
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          1.000
+ EXCIT          0.932         1.000
+ STRON          0.905         0.911         1.000
+ ENTHU          0.961         0.975         0.916         1.000
+ PROUD          0.869         0.913         0.912         0.894         1.000
+ INSPI          0.947         0.953         0.904         0.961         0.902
+ DETER          0.955         0.905         0.902         0.937         0.883
+ ATTEN          0.921         0.867         0.864         0.891         0.844
+ ACTIV          0.858         0.851         0.895         0.862         0.819
+ ALERT          0.883         0.807         0.840         0.824         0.784
+
+
+           Correlations
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          1.000
+ DETER          0.921         1.000
+ ATTEN          0.863         0.883         1.000
+ ACTIV          0.854         0.844         0.808         1.000
+ ALERT          0.812         0.831         0.959         0.773         1.000
+
+
+     MAXIMUM LOG-LIKELIHOOD VALUE FOR THE UNRESTRICTED (H1) MODEL IS -632685.054
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     INTER                51.763      -0.318       0.000    2.23%      26.000     50.000     53.000
+           15226.000     710.911      -0.736     100.000    0.85%      61.000     76.000
+     EXCIT                48.145      -0.133       0.000    3.25%      19.000     44.000     51.000
+           15226.000     806.425      -1.010     100.000    0.79%      58.000     75.000
+     STRON                49.370      -0.156       0.000    2.33%      22.000     47.000     51.000
+           15224.000     760.392      -0.903     100.000    0.92%      58.000     75.000
+     ENTHU                49.037      -0.195       0.000    2.79%      21.000     47.000     51.000
+           15222.000     766.459      -0.930     100.000    0.78%      59.000     75.000
+     PROUD                48.089      -0.150       0.000    3.59%      18.000     45.000     51.000
+           15224.000     822.609      -0.996     100.000    0.93%      57.000     75.000
+     INSPI                46.384      -0.068       0.000    3.45%      16.000     40.000     50.000
+           15225.000     804.353      -1.025     100.000    0.79%      54.000     73.000
+     DETER                53.217      -0.357       0.000    2.21%      28.000     50.000     54.000
+           15226.000     717.691      -0.701     100.000    1.07%      63.000     77.000
+     ATTEN                52.501      -0.331       0.000    2.18%      28.000     50.000     53.000
+           15225.000     696.365      -0.672     100.000    0.78%      62.000     76.000
+     ACTIV                50.347      -0.119       0.000    1.18%      25.000     47.000     51.000
+           15226.000     686.397      -0.834     100.000    1.02%      58.000     75.000
+     ALERT                50.892      -0.272       0.000    2.46%      24.000     49.000     52.000
+           15223.000     755.496      -0.829     100.000    0.83%      60.000     76.000
+
+
+     PROBLEM OCCURRED IN EXPLORATORY FACTOR ANALYSIS WITH
+     3 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S).
+     THE STANDARD ERRORS OF THE MODEL PARAMETER ESTIMATES MAY NOT BE
+     TRUSTWORTHY FOR SOME PARAMETERS DUE TO A NON-POSITIVE DEFINITE
+     FIRST-ORDER DERIVATIVE PRODUCT MATRIX.  THIS MAY BE DUE TO THE STARTING
+     VALUES BUT MAY ALSO BE AN INDICATION OF MODEL NONIDENTIFICATION.
+
+
+     WARNING:  IN EXPLORATORY FACTOR ANALYSIS ON THE BETWEEN LEVEL
+     WITH 3 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S)
+     THE CONDITION NUMBER OF THE ROTATED SOLUTION IS 0.140D-08.
+     THE OPTIMAL ROTATION MAY BE POORLY IDENTIFIED.
+     CHANGING THE ROTATION METHOD MAY RESOLVE THIS PROBLEM.
+
+
+
+
+RESULTS FOR EXPLORATORY FACTOR ANALYSIS
+
+
+           EIGENVALUES FOR WITHIN LEVEL SAMPLE CORRELATION MATRIX
+                  1             2             3             4             5
+              ________      ________      ________      ________      ________
+                5.153         0.788         0.768         0.572         0.540
+
+
+           EIGENVALUES FOR WITHIN LEVEL SAMPLE CORRELATION MATRIX
+                  6             7             8             9            10
+              ________      ________      ________      ________      ________
+                0.482         0.466         0.459         0.421         0.350
+
+
+           EIGENVALUES FOR BETWEEN LEVEL SAMPLE CORRELATION MATRIX
+                  1             2             3             4             5
+              ________      ________      ________      ________      ________
+                8.965         0.362         0.220         0.162         0.102
+
+
+           EIGENVALUES FOR BETWEEN LEVEL SAMPLE CORRELATION MATRIX
+                  6             7             8             9            10
+              ________      ________      ________      ________      ________
+                0.070         0.052         0.029         0.024         0.014
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       50
+
+Loglikelihood
+
+          H0 Value                     -634545.382
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1269190.764
+          Bayesian (BIC)               1269572.302
+          Sample-Size Adjusted BIC     1269413.406
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           3720.656
+          Degrees of Freedom                    70
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.059
+          90 Percent C.I.                    0.000  0.000
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                0.946
+          TLI                                0.930
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.036
+          Value for Between                  0.026
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       4.62313
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.723*
+ EXCIT          0.724*
+ STRON          0.660*
+ ENTHU          0.769*
+ PROUD          0.674*
+ INSPI          0.721*
+ DETER          0.665*
+ ATTEN          0.669*
+ ACTIV          0.603*
+ ALERT          0.566*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.478         0.476         0.564         0.408         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.480         0.557         0.553         0.636         0.680
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.004
+ STRON          0.005
+ ENTHU          0.004
+ PROUD          0.005
+ INSPI          0.004
+ DETER          0.005
+ ATTEN          0.005
+ ACTIV          0.006
+ ALERT          0.006
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.006         0.007         0.006         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.007         0.007
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        163.410
+ EXCIT        163.588
+ STRON        129.127
+ ENTHU        197.073
+ PROUD        135.778
+ INSPI        162.454
+ DETER        131.732
+ ATTEN        133.250
+ ACTIV        106.257
+ ALERT         93.769
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.731        74.294        83.463        68.017        81.764
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               75.004        82.889        82.316        92.752        99.555
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       8.82098
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.975*
+ EXCIT          0.972*
+ STRON          0.940*
+ ENTHU          0.985*
+ PROUD          0.920*
+ INSPI          0.971*
+ DETER          0.955*
+ ATTEN          0.916*
+ ACTIV          0.884*
+ ALERT          0.866*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.048         0.056         0.117         0.029         0.154
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.058         0.088         0.160         0.218         0.251
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.005
+ STRON          0.010
+ ENTHU          0.003
+ PROUD          0.012
+ INSPI          0.005
+ DETER          0.007
+ ATTEN          0.013
+ ACTIV          0.018
+ ALERT          0.020
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.009         0.010         0.018         0.006         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.010         0.014         0.024         0.031         0.035
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        219.483
+ EXCIT        190.903
+ STRON         98.186
+ ENTHU        323.976
+ PROUD         74.034
+ INSPI        191.619
+ DETER        127.526
+ ATTEN         70.715
+ ACTIV         50.492
+ ALERT         43.281
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.593         5.645         6.494         4.918         6.747
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.896         6.165         6.745         7.053         7.235
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       59
+
+Loglikelihood
+
+          H0 Value                     -633728.724
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1267575.448
+          Bayesian (BIC)               1268025.663
+          Sample-Size Adjusted BIC     1267838.165
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           2087.339
+          Degrees of Freedom                    61
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.047
+
+CFI/TLI
+
+          CFI                                0.970
+          TLI                                0.955
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.026
+          Value for Between                  0.026
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.72954
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.520*        0.233*
+ EXCIT          0.842*       -0.077*
+ STRON         -0.043         0.759*
+ ENTHU          0.797*        0.016
+ PROUD          0.322*        0.387*
+ INSPI          0.530*        0.221*
+ DETER          0.136*        0.569*
+ ATTEN          0.254*        0.449*
+ ACTIV          0.003         0.646*
+ ALERT          0.110*        0.488*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.805*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.481         0.390         0.474         0.345         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.532         0.551         0.579         0.663
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.028         0.029
+ EXCIT          0.018         0.020
+ STRON          0.024         0.022
+ ENTHU          0.010         0.011
+ PROUD          0.022         0.021
+ INSPI          0.025         0.026
+ DETER          0.028         0.026
+ ATTEN          0.033         0.032
+ ACTIV          0.003         0.006
+ ALERT          0.033         0.032
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.009         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.009         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.009         0.008
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         18.812         8.123
+ EXCIT         46.234        -3.919
+ STRON         -1.760        34.924
+ ENTHU         79.734         1.482
+ PROUD         14.981        18.415
+ INSPI         21.460         8.563
+ DETER          4.833        21.846
+ ATTEN          7.749        14.071
+ ACTIV          1.091       103.214
+ ALERT          3.310        15.345
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        86.945         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.234        45.551        48.154        49.369        81.698
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               74.349        73.230        77.239        67.729        84.307
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.707         0.651
+ EXCIT          0.780         0.601
+ STRON          0.569         0.725
+ ENTHU          0.809         0.657
+ PROUD          0.634         0.646
+ INSPI          0.708         0.648
+ DETER          0.595         0.679
+ ATTEN          0.615         0.653
+ ACTIV          0.524         0.649
+ ALERT          0.503         0.577
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       8.82715
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.975*
+ EXCIT          0.972*
+ STRON          0.941*
+ ENTHU          0.985*
+ PROUD          0.920*
+ INSPI          0.971*
+ DETER          0.955*
+ ATTEN          0.917*
+ ACTIV          0.885*
+ ALERT          0.866*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.049         0.055         0.115         0.029         0.154
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.058         0.088         0.160         0.217         0.249
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.005
+ STRON          0.009
+ ENTHU          0.003
+ PROUD          0.012
+ INSPI          0.005
+ DETER          0.007
+ ATTEN          0.013
+ ACTIV          0.017
+ ALERT          0.020
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.009         0.010         0.018         0.006         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.010         0.014         0.024         0.031         0.035
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        218.971
+ EXCIT        194.000
+ STRON         99.254
+ ENTHU        330.184
+ PROUD         74.214
+ INSPI        191.879
+ DETER        128.164
+ ATTEN         70.955
+ ACTIV         50.809
+ ALERT         43.505
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.612         5.654         6.478         4.916         6.746
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.906         6.157         6.744         7.040         7.230
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       67
+
+Loglikelihood
+
+          H0 Value                     -633122.915
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1266379.830
+          Bayesian (BIC)               1266891.091
+          Sample-Size Adjusted BIC     1266678.170
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            875.721
+          Degrees of Freedom                    53
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.032
+
+CFI/TLI
+
+          CFI                                0.988
+          TLI                                0.979
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.011
+          Value for Between                  0.026
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.23337
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER          0.494*        0.014         0.283*
+ EXCIT          0.825*       -0.040        -0.017
+ STRON         -0.015*        0.710*        0.067*
+ ENTHU          0.766*       -0.001         0.059*
+ PROUD          0.363*        0.390*       -0.024*
+ INSPI          0.544*        0.142*        0.084*
+ DETER          0.182*        0.421*        0.137*
+ ATTEN          0.123*       -0.008         0.690*
+ ACTIV          0.045         0.642*       -0.005
+ ALERT         -0.003         0.075*        0.612*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.756*        1.000
+      3         0.685*        0.697*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.469         0.386         0.442         0.349         0.527
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.541         0.401         0.546         0.558
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.018         0.013         0.020
+ EXCIT          0.015         0.021         0.011
+ STRON          0.004         0.021         0.022
+ ENTHU          0.016         0.009         0.019
+ PROUD          0.019         0.020         0.011
+ INSPI          0.019         0.019         0.020
+ DETER          0.021         0.023         0.019
+ ATTEN          0.030         0.005         0.029
+ ACTIV          0.024         0.023         0.009
+ ALERT          0.002         0.026         0.025
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.013         0.000
+      3         0.018         0.018         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.007         0.007         0.015         0.009         0.012
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER         27.029         1.055        14.174
+ EXCIT         55.048        -1.959        -1.650
+ STRON         -3.567        33.759         2.992
+ ENTHU         46.953        -0.122         3.170
+ PROUD         19.361        19.175        -2.127
+ INSPI         29.187         7.419         4.245
+ DETER          8.700        18.596         7.103
+ ATTEN          4.122        -1.659        23.517
+ ACTIV          1.880        27.610        -0.577
+ ALERT         -1.396         2.916        24.800
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2        58.058         0.000
+      3        38.301        38.849         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               69.981        48.065        43.531        51.153        73.932
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               73.254        75.808        27.013        59.179        44.731
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.698         0.584         0.631
+ EXCIT          0.783         0.572         0.520
+ STRON          0.568         0.745         0.551
+ ENTHU          0.806         0.619         0.583
+ PROUD          0.641         0.648         0.496
+ INSPI          0.709         0.612         0.556
+ DETER          0.594         0.654         0.555
+ ATTEN          0.590         0.566         0.769
+ ACTIV          0.527         0.673         0.473
+ ALERT          0.473         0.499         0.663
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       8.83257
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.976*
+ EXCIT          0.972*
+ STRON          0.941*
+ ENTHU          0.985*
+ PROUD          0.920*
+ INSPI          0.971*
+ DETER          0.955*
+ ATTEN          0.918*
+ ACTIV          0.885*
+ ALERT          0.868*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.048         0.055         0.115         0.029         0.154
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.058         0.088         0.158         0.217         0.247
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.005
+ STRON          0.009
+ ENTHU          0.003
+ PROUD          0.012
+ INSPI          0.005
+ DETER          0.007
+ ATTEN          0.013
+ ACTIV          0.017
+ ALERT          0.020
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.009         0.010         0.018         0.006         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.010         0.014         0.023         0.031         0.034
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        220.364
+ EXCIT        194.068
+ STRON         99.394
+ ENTHU        329.515
+ PROUD         74.306
+ INSPI        191.877
+ DETER        128.063
+ ATTEN         71.810
+ ACTIV         50.863
+ ALERT         43.972
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.596         5.659         6.474         4.925         6.745
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.907         6.157         6.725         7.037         7.206
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       59
+
+Loglikelihood
+
+          H0 Value                     -634418.562
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1268955.125
+          Bayesian (BIC)               1269405.340
+          Sample-Size Adjusted BIC     1269217.842
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           3467.016
+          Degrees of Freedom                    61
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.061
+
+CFI/TLI
+
+          CFI                                0.949
+          TLI                                0.925
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.036
+          Value for Between                  0.013
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       4.62316
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.723*
+ EXCIT          0.724*
+ STRON          0.660*
+ ENTHU          0.769*
+ PROUD          0.674*
+ INSPI          0.721*
+ DETER          0.665*
+ ATTEN          0.669*
+ ACTIV          0.603*
+ ALERT          0.566*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.478         0.476         0.564         0.408         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.480         0.557         0.553         0.636         0.680
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.004
+ STRON          0.005
+ ENTHU          0.004
+ PROUD          0.005
+ INSPI          0.004
+ DETER          0.005
+ ATTEN          0.005
+ ACTIV          0.006
+ ALERT          0.006
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.006         0.007         0.006         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.007         0.007
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        163.421
+ EXCIT        163.576
+ STRON        129.129
+ ENTHU        197.078
+ PROUD        135.776
+ INSPI        162.444
+ DETER        131.736
+ ATTEN        133.273
+ ACTIV        106.257
+ ALERT         93.778
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.731        74.298        83.462        68.020        81.765
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               75.006        82.888        82.314        92.752        99.555
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.90952
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.758*        0.250*
+ EXCIT          1.015*       -0.043
+ STRON          0.768*        0.196*
+ ENTHU          1.001*       -0.013
+ PROUD          0.868*        0.059
+ INSPI          0.982*       -0.011
+ DETER          0.834*        0.137*
+ ATTEN          0.301*        0.710*
+ ACTIV          0.766*        0.133
+ ALERT          0.001         0.996*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.839*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.044         0.042         0.119         0.018         0.157
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.053         0.095         0.046         0.224         0.006
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.041         0.044
+ EXCIT          0.032         0.038
+ STRON          0.051         0.056
+ ENTHU          0.022         0.026
+ PROUD          0.058         0.066
+ INSPI          0.018         0.020
+ DETER          0.054         0.060
+ ATTEN          0.059         0.058
+ ACTIV          0.069         0.076
+ ALERT          0.001         0.010
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.025         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.008         0.008         0.018         0.005         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.009         0.015         0.012         0.031         0.021
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         18.695         5.704
+ EXCIT         31.418        -1.142
+ STRON         14.920         3.477
+ ENTHU         46.130        -0.502
+ PROUD         14.929         0.899
+ INSPI         55.414        -0.579
+ DETER         15.388         2.270
+ ATTEN          5.116        12.312
+ ACTIV         11.074         1.754
+ ALERT          1.078        96.807
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        33.304         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.843         5.310         6.604         4.011         6.768
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.761         6.334         3.737         7.126         0.303
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.968         0.886
+ EXCIT          0.978         0.808
+ STRON          0.932         0.840
+ ENTHU          0.991         0.827
+ PROUD          0.918         0.787
+ INSPI          0.973         0.813
+ DETER          0.948         0.836
+ ATTEN          0.897         0.963
+ ACTIV          0.878         0.776
+ ALERT          0.836         0.997
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       68
+
+Loglikelihood
+
+          H0 Value                     -633603.189
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1267342.379
+          Bayesian (BIC)               1267861.270
+          Sample-Size Adjusted BIC     1267645.172
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           1836.270
+          Degrees of Freedom                    52
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.047
+
+CFI/TLI
+
+          CFI                                0.973
+          TLI                                0.954
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.026
+          Value for Between                  0.013
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.73032
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.522*        0.231*
+ EXCIT          0.842*       -0.077*
+ STRON         -0.043         0.759*
+ ENTHU          0.797*        0.015
+ PROUD          0.323*        0.387*
+ INSPI          0.531*        0.220*
+ DETER          0.138*        0.568*
+ ATTEN          0.257*        0.446*
+ ACTIV          0.004         0.646*
+ ALERT          0.113*        0.485*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.805*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.481         0.391         0.474         0.345         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.532         0.551         0.579         0.664
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.027         0.028
+ EXCIT          0.018         0.020
+ STRON          0.024         0.022
+ ENTHU          0.009         0.010
+ PROUD          0.021         0.021
+ INSPI          0.024         0.025
+ DETER          0.028         0.026
+ ATTEN          0.032         0.032
+ ACTIV          0.003         0.006
+ ALERT          0.033         0.032
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.009         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.009         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.009         0.008
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         19.130         8.163
+ EXCIT         45.497        -3.866
+ STRON         -1.753        34.940
+ ENTHU         85.572         1.556
+ PROUD         15.095        18.533
+ INSPI         21.745         8.647
+ DETER          4.895        21.873
+ ATTEN          7.905        14.098
+ ACTIV          1.154       102.721
+ ALERT          3.415        15.341
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        85.382         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.177        45.659        48.063        49.384        81.687
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               74.345        73.221        77.421        67.697        84.586
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.707         0.651
+ EXCIT          0.779         0.600
+ STRON          0.569         0.725
+ ENTHU          0.809         0.657
+ PROUD          0.634         0.646
+ INSPI          0.708         0.648
+ DETER          0.595         0.679
+ ATTEN          0.616         0.653
+ ACTIV          0.524         0.649
+ ALERT          0.503         0.576
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.89310
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.760*        0.248*
+ EXCIT          1.014*       -0.043
+ STRON          0.775*        0.190*
+ ENTHU          1.002*       -0.014
+ PROUD          0.873*        0.054
+ INSPI          0.984*       -0.013
+ DETER          0.840*        0.131*
+ ATTEN          0.303*        0.708*
+ ACTIV          0.774*        0.125
+ ALERT          0.001         0.996*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.839*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.045         0.043         0.118         0.019         0.156
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.054         0.094         0.047         0.222         0.006
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.041         0.045
+ EXCIT          0.032         0.037
+ STRON          0.052         0.056
+ ENTHU          0.021         0.025
+ PROUD          0.058         0.066
+ INSPI          0.019         0.021
+ DETER          0.055         0.061
+ ATTEN          0.061         0.060
+ ACTIV          0.069         0.076
+ ALERT          0.001         0.011
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.025         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.008         0.008         0.018         0.005         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.009         0.015         0.013         0.031         0.022
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         18.395         5.543
+ EXCIT         31.883        -1.141
+ STRON         15.027         3.356
+ ENTHU         47.149        -0.543
+ PROUD         14.966         0.816
+ INSPI         52.126        -0.615
+ DETER         15.280         2.131
+ ATTEN          4.991        11.849
+ ACTIV         11.156         1.647
+ ALERT          1.052        92.740
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        33.340         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.843         5.384         6.584         4.095         6.759
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.768         6.314         3.664         7.107         0.249
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.968         0.886
+ EXCIT          0.978         0.808
+ STRON          0.934         0.839
+ ENTHU          0.991         0.827
+ PROUD          0.918         0.786
+ INSPI          0.973         0.812
+ DETER          0.949         0.835
+ ATTEN          0.897         0.962
+ ACTIV          0.879         0.775
+ ALERT          0.837         0.997
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       76
+
+Loglikelihood
+
+          H0 Value                     -632998.678
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1266149.355
+          Bayesian (BIC)               1266729.293
+          Sample-Size Adjusted BIC     1266487.771
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            627.246
+          Degrees of Freedom                    44
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.030
+
+CFI/TLI
+
+          CFI                                0.991
+          TLI                                0.982
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.011
+          Value for Between                  0.013
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.23342
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER          0.494*        0.014         0.282*
+ EXCIT          0.825*       -0.040*       -0.017
+ STRON         -0.014*        0.710*        0.067*
+ ENTHU          0.766*       -0.001         0.059*
+ PROUD          0.363*        0.390*       -0.024*
+ INSPI          0.544*        0.142*        0.084*
+ DETER          0.182*        0.421*        0.137*
+ ATTEN          0.123*       -0.008         0.690*
+ ACTIV          0.045         0.642*       -0.005
+ ALERT         -0.003         0.076*        0.612*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.756*        1.000
+      3         0.686*        0.697*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.469         0.386         0.442         0.349         0.527
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.541         0.401         0.546         0.559
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.018         0.013         0.020
+ EXCIT          0.015         0.021         0.011
+ STRON          0.004         0.021         0.022
+ ENTHU          0.016         0.009         0.019
+ PROUD          0.019         0.020         0.011
+ INSPI          0.019         0.019         0.020
+ DETER          0.021         0.023         0.019
+ ATTEN          0.030         0.005         0.029
+ ACTIV          0.024         0.023         0.008
+ ALERT          0.002         0.026         0.025
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.013         0.000
+      3         0.018         0.018         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.007         0.007         0.015         0.009         0.012
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER         26.992         1.067        14.108
+ EXCIT         55.104        -1.961        -1.648
+ STRON         -3.564        33.769         2.996
+ ENTHU         46.856        -0.140         3.171
+ PROUD         19.353        19.169        -2.126
+ INSPI         29.127         7.428         4.236
+ DETER          8.695        18.598         7.086
+ ATTEN          4.100        -1.682        23.418
+ ACTIV          1.883        27.594        -0.577
+ ALERT         -1.382         2.924        24.776
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2        58.038         0.000
+      3        38.312        38.829         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               69.991        48.071        43.541        51.155        73.933
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               73.258        75.800        26.941        59.182        44.706
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.698         0.584         0.631
+ EXCIT          0.783         0.571         0.520
+ STRON          0.568         0.745         0.551
+ ENTHU          0.806         0.619         0.584
+ PROUD          0.641         0.648         0.497
+ INSPI          0.709         0.612         0.556
+ DETER          0.594         0.654         0.555
+ ATTEN          0.590         0.566         0.769
+ ACTIV          0.527         0.673         0.473
+ ALERT          0.474         0.499         0.662
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.89905
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.761*        0.246*
+ EXCIT          1.013*       -0.042
+ STRON          0.771*        0.193*
+ ENTHU          1.002*       -0.014
+ PROUD          0.870*        0.057
+ INSPI          0.983*       -0.012
+ DETER          0.839*        0.131*
+ ATTEN          0.306*        0.704*
+ ACTIV          0.771*        0.129
+ ALERT          0.001         0.996*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.839*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.045         0.043         0.118         0.019         0.156
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.054         0.094         0.048         0.222         0.006
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.042         0.045
+ EXCIT          0.032         0.038
+ STRON          0.052         0.057
+ ENTHU          0.023         0.027
+ PROUD          0.059         0.066
+ INSPI          0.017         0.019
+ DETER          0.056         0.062
+ ATTEN          0.061         0.060
+ ACTIV          0.070         0.077
+ ALERT          0.001         0.011
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.025         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.008         0.008         0.018         0.005         0.023
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.009         0.015         0.013         0.031         0.022
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         18.216         5.451
+ EXCIT         31.391        -1.100
+ STRON         14.891         3.408
+ ENTHU         43.920        -0.522
+ PROUD         14.791         0.851
+ INSPI         56.638        -0.629
+ DETER         15.089         2.103
+ ATTEN          5.035        11.773
+ ACTIV         11.048         1.685
+ ALERT          1.125        92.821
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        33.335         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.853         5.397         6.576         4.085         6.759
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.771         6.312         3.777         7.102         0.270
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.968         0.885
+ EXCIT          0.978         0.809
+ STRON          0.933         0.841
+ ENTHU          0.991         0.827
+ PROUD          0.918         0.787
+ INSPI          0.973         0.813
+ DETER          0.949         0.835
+ ATTEN          0.897         0.961
+ ACTIV          0.879         0.776
+ ALERT          0.837         0.997
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       67
+
+Loglikelihood
+
+          H0 Value                     -634379.895
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1268893.789
+          Bayesian (BIC)               1269405.050
+          Sample-Size Adjusted BIC     1269192.129
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           3389.680
+          Degrees of Freedom                    53
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.064
+
+CFI/TLI
+
+          CFI                                0.950
+          TLI                                0.915
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.036
+          Value for Between                  0.007
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       4.62319
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1
+              ________
+ INTER          0.723*
+ EXCIT          0.724*
+ STRON          0.660*
+ ENTHU          0.769*
+ PROUD          0.674*
+ INSPI          0.721*
+ DETER          0.665*
+ ATTEN          0.669*
+ ACTIV          0.604*
+ ALERT          0.566*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1
+              ________
+      1         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.478         0.476         0.564         0.408         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.480         0.557         0.553         0.636         0.680
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER          0.004
+ EXCIT          0.004
+ STRON          0.005
+ ENTHU          0.004
+ PROUD          0.005
+ INSPI          0.004
+ DETER          0.005
+ ATTEN          0.005
+ ACTIV          0.006
+ ALERT          0.006
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.006         0.007         0.006         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.007         0.007
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1
+              ________
+ INTER        163.414
+ EXCIT        163.578
+ STRON        129.132
+ ENTHU        197.072
+ PROUD        135.784
+ INSPI        162.443
+ DETER        131.739
+ ATTEN        133.269
+ ACTIV        106.265
+ ALERT         93.781
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1
+              ________
+      1         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.732        74.298        83.463        68.021        81.763
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               75.006        82.888        82.315        92.750        99.553
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.24357
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER          0.792*       -0.008         0.218
+ EXCIT          1.062*       -0.006        -0.094
+ STRON          0.004         1.238*       -0.003
+ ENTHU          1.040*        0.001        -0.059
+ PROUD          0.814*        0.109         0.021
+ INSPI          1.029*       -0.011        -0.057
+ DETER          0.835*        0.026         0.111
+ ATTEN          0.310*       -0.005         0.708*
+ ACTIV          0.696*        0.137         0.089
+ ALERT          0.005         0.046         0.954*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.750*        1.000
+      3         0.848*        0.659*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.043         0.042        -0.537         0.016         0.160
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.054         0.096         0.037         0.224         0.021
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.105         0.010         0.119
+ EXCIT          0.107         0.018         0.138
+ STRON          0.008         0.615         0.012
+ ENTHU          0.106         0.018         0.137
+ PROUD          0.125         0.216         0.101
+ INSPI          0.110         0.014         0.135
+ DETER          0.090         0.075         0.134
+ ATTEN          0.098         0.007         0.096
+ ACTIV          0.199         0.277         0.155
+ ALERT          0.005         0.096         0.079
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.368         0.000
+      3         0.038         0.311         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         1.528         0.004         0.026
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.010         0.015         0.011         0.036         0.018
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          7.533        -0.728         1.837
+ EXCIT          9.893        -0.351        -0.675
+ STRON          0.538         2.014        -0.225
+ ENTHU          9.857         0.059        -0.427
+ PROUD          6.494         0.507         0.206
+ INSPI          9.378        -0.829        -0.422
+ DETER          9.315         0.353         0.829
+ ATTEN          3.180        -0.690         7.375
+ ACTIV          3.497         0.494         0.576
+ ALERT          1.152         0.485        12.021
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         2.038         0.000
+      3        22.083         2.116         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.781         5.308        -0.351         3.508         6.239
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.679         6.363         3.287         6.195         1.156
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.972         0.730         0.885
+ EXCIT          0.978         0.728         0.802
+ STRON          0.931         1.240         0.817
+ ENTHU          0.992         0.743         0.824
+ PROUD          0.914         0.734         0.783
+ INSPI          0.972         0.723         0.808
+ DETER          0.949         0.726         0.836
+ ATTEN          0.906         0.694         0.967
+ ACTIV          0.875         0.718         0.770
+ ALERT          0.848         0.679         0.989
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       76
+
+Loglikelihood
+
+          H0 Value                     -633565.458
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1267282.915
+          Bayesian (BIC)               1267862.853
+          Sample-Size Adjusted BIC     1267621.331
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           1760.807
+          Degrees of Freedom                    44
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.051
+
+CFI/TLI
+
+          CFI                                0.974
+          TLI                                0.948
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.026
+          Value for Between                  0.007
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.73015
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2
+              ________      ________
+ INTER          0.521*        0.232*
+ EXCIT          0.842*       -0.078*
+ STRON         -0.043         0.759*
+ ENTHU          0.797*        0.016
+ PROUD          0.322*        0.387*
+ INSPI          0.530*        0.221*
+ DETER          0.137*        0.569*
+ ATTEN          0.255*        0.447*
+ ACTIV          0.004         0.646*
+ ALERT          0.111*        0.486*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2
+              ________      ________
+      1         1.000
+      2         0.806*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.481         0.391         0.474         0.345         0.546
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.532         0.551         0.579         0.664
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER          0.028         0.029
+ EXCIT          0.018         0.020
+ STRON          0.024         0.022
+ ENTHU          0.010         0.010
+ PROUD          0.021         0.021
+ INSPI          0.025         0.026
+ DETER          0.028         0.026
+ ATTEN          0.033         0.032
+ ACTIV          0.003         0.006
+ ALERT          0.033         0.032
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2         0.009         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.006         0.009         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.006         0.007         0.007         0.009         0.008
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2
+              ________      ________
+ INTER         18.918         8.120
+ EXCIT         45.909        -3.899
+ STRON         -1.754        34.893
+ ENTHU         81.702         1.506
+ PROUD         15.010        18.434
+ INSPI         21.522         8.587
+ DETER          4.850        21.826
+ ATTEN          7.821        14.057
+ ACTIV          1.124       102.964
+ ALERT          3.367        15.319
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2
+              ________      ________
+      1         0.000
+      2        86.460         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               74.206        45.588        48.123        49.380        81.691
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               74.355        73.210        77.348        67.718        84.482
+
+
+           FACTOR STRUCTURE
+                  1             2
+              ________      ________
+ INTER          0.707         0.651
+ EXCIT          0.779         0.601
+ STRON          0.569         0.725
+ ENTHU          0.809         0.657
+ PROUD          0.634         0.646
+ INSPI          0.708         0.648
+ DETER          0.595         0.679
+ ATTEN          0.616         0.653
+ ACTIV          0.524         0.649
+ ALERT          0.503         0.576
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.21775
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER          0.761*       -0.009         0.253*
+ EXCIT          1.027*       -0.011*       -0.050
+ STRON          0.002         1.569         0.000
+ ENTHU          1.008*       -0.006        -0.015
+ PROUD          0.830*        0.051         0.063
+ INSPI          0.995*       -0.013        -0.017
+ DETER          0.821*        0.006         0.146*
+ ATTEN          0.285*       -0.005         0.731*
+ ACTIV          0.728*        0.064         0.128
+ ALERT          0.003         0.024         0.974*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.596         1.000
+      3         0.842*        0.522         1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.043         0.042        -1.467         0.016         0.162
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.054         0.095         0.038         0.228         0.022
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.046         0.006         0.048
+ EXCIT          0.039         0.006         0.046
+ STRON          0.004         0.917         0.001
+ ENTHU          0.028         0.008         0.034
+ PROUD          0.070         0.075         0.076
+ INSPI          0.032         0.007         0.031
+ DETER          0.053         0.022         0.064
+ ATTEN          0.063         0.003         0.060
+ ACTIV          0.086         0.092         0.086
+ ALERT          0.004         0.030         0.027
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.338         0.000
+      3         0.025         0.300         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         2.872         0.004         0.024
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.009         0.015         0.012         0.032         0.019
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER         16.585        -1.444         5.302
+ EXCIT         26.251        -1.981        -1.096
+ STRON          0.437         1.712         0.003
+ ENTHU         36.114        -0.672        -0.448
+ PROUD         11.865         0.683         0.823
+ INSPI         31.549        -1.831        -0.554
+ DETER         15.398         0.292         2.293
+ ATTEN          4.489        -1.692        12.202
+ ACTIV          8.466         0.696         1.490
+ ALERT          0.826         0.789        35.511
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         1.762         0.000
+      3        33.409         1.740         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.795         5.394        -0.511         3.696         6.788
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.692         6.333         3.262         7.114         1.142
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.969         0.577         0.889
+ EXCIT          0.978         0.575         0.809
+ STRON          0.937         1.571         0.822
+ ENTHU          0.992         0.587         0.831
+ PROUD          0.914         0.579         0.789
+ INSPI          0.973         0.570         0.814
+ DETER          0.948         0.572         0.841
+ ATTEN          0.898         0.547         0.969
+ ACTIV          0.874         0.565         0.775
+ ALERT          0.837         0.535         0.989
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       84
+
+Loglikelihood
+
+          H0 Value                     -632961.320
+          H1 Value                     -632685.054
+
+Information Criteria
+
+          Akaike (AIC)                 1266090.641
+          Bayesian (BIC)               1266731.624
+          Sample-Size Adjusted BIC     1266464.679
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            552.532
+          Degrees of Freedom                    36
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.031
+
+CFI/TLI
+
+          CFI                                0.992
+          TLI                                0.981
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          67110.166
+          Degrees of Freedom                    90
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.011
+          Value for Between                  0.007
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.23343
+
+
+
+WITHIN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER          0.494*        0.014         0.282*
+ EXCIT          0.825*       -0.041*       -0.017
+ STRON         -0.014*        0.709*        0.067*
+ ENTHU          0.766*       -0.001         0.059*
+ PROUD          0.363*        0.390*       -0.024*
+ INSPI          0.544*        0.142*        0.084*
+ DETER          0.181*        0.422*        0.137*
+ ATTEN          0.123*       -0.008         0.690*
+ ACTIV          0.045         0.642*       -0.005
+ ALERT         -0.003         0.075*        0.612*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.757*        1.000
+      3         0.686*        0.697*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.469         0.386         0.442         0.349         0.527
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.481         0.541         0.401         0.546         0.558
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.018         0.013         0.020
+ EXCIT          0.015         0.021         0.011
+ STRON          0.004         0.021         0.022
+ ENTHU          0.016         0.009         0.019
+ PROUD          0.019         0.020         0.011
+ INSPI          0.019         0.019         0.020
+ DETER          0.021         0.023         0.019
+ ATTEN          0.030         0.005         0.029
+ ACTIV          0.024         0.023         0.009
+ ALERT          0.002         0.026         0.025
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.013         0.000
+      3         0.018         0.018         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         0.010         0.007         0.007
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.007         0.007         0.015         0.009         0.012
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER         26.985         1.071        14.112
+ EXCIT         54.925        -1.971        -1.652
+ STRON         -3.569        33.754         3.002
+ ENTHU         46.907        -0.145         3.181
+ PROUD         19.333        19.147        -2.123
+ INSPI         29.107         7.422         4.239
+ DETER          8.681        18.584         7.078
+ ATTEN          4.099        -1.694        23.416
+ ACTIV          1.878        27.568        -0.577
+ ALERT         -1.383         2.913        24.742
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2        58.084         0.000
+      3        38.322        38.832         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+               69.999        48.049        43.574        51.157        73.929
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+               73.261        75.779        26.937        59.177        44.679
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.698         0.584         0.631
+ EXCIT          0.783         0.572         0.520
+ STRON          0.568         0.745         0.552
+ ENTHU          0.806         0.620         0.584
+ PROUD          0.641         0.648         0.497
+ INSPI          0.709         0.612         0.556
+ DETER          0.594         0.654         0.555
+ ATTEN          0.590         0.566         0.769
+ ACTIV          0.528         0.673         0.474
+ ALERT          0.474         0.500         0.662
+
+
+EXPLORATORY FACTOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S):
+
+
+
+MINIMUM ROTATION FUNCTION VALUE       0.20777
+
+
+
+BETWEEN LEVEL RESULTS
+
+
+
+           GEOMIN ROTATED LOADINGS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+ INTER         -0.008         0.754*        0.258*
+ EXCIT         -0.010*        1.020*       -0.044
+ STRON          2.090         0.001         0.000
+ ENTHU         -0.007         1.003*       -0.010
+ PROUD          0.028         0.839*        0.074
+ INSPI         -0.012         0.988*       -0.012
+ DETER          0.001         0.818*        0.153*
+ ATTEN         -0.004         0.279*        0.735*
+ ACTIV          0.036         0.739*        0.141
+ ALERT          0.015         0.002         0.981*
+
+
+           GEOMIN FACTOR CORRELATIONS (* significant at 5% level)
+                  1             2             3
+              ________      ________      ________
+      1         1.000
+      2         0.451         1.000
+      3         0.394         0.843*        1.000
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.043         0.042        -3.368         0.016         0.163
+
+
+           ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.054         0.095         0.039         0.229         0.022
+
+
+           S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER          0.005         0.039         0.042
+ EXCIT          0.005         0.033         0.039
+ STRON          1.321         0.001         0.000
+ ENTHU          0.004         0.021         0.024
+ PROUD          0.032         0.062         0.069
+ INSPI          0.007         0.023         0.024
+ DETER          0.007         0.052         0.058
+ ATTEN          0.003         0.059         0.056
+ ACTIV          0.039         0.074         0.079
+ ALERT          0.014         0.002         0.014
+
+
+           S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         0.280         0.000
+      3         0.248         0.025         0.000
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                0.007         0.008         5.518         0.004         0.024
+
+
+           S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                0.009         0.015         0.012         0.032         0.019
+
+
+           Est./S.E. GEOMIN ROTATED LOADINGS
+                  1             2             3
+              ________      ________      ________
+ INTER         -1.530        19.111         6.213
+ EXCIT         -1.980        30.456        -1.133
+ STRON          1.582         0.428         0.286
+ ENTHU         -1.749        46.709        -0.402
+ PROUD          0.871        13.546         1.072
+ INSPI         -1.681        42.596        -0.489
+ DETER          0.106        15.685         2.645
+ ATTEN         -1.316         4.747        13.040
+ ACTIV          0.902        10.059         1.793
+ ALERT          1.029         0.852        71.263
+
+
+           Est./S.E. GEOMIN FACTOR CORRELATIONS
+                  1             2             3
+              ________      ________      ________
+      1         0.000
+      2         1.610         0.000
+      3         1.588        33.528         0.000
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+                5.805         5.400        -0.610         3.700         6.827
+
+
+           Est./S.E. ESTIMATED RESIDUAL VARIANCES
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+                5.695         6.331         3.371         7.168         1.184
+
+
+           FACTOR STRUCTURE
+                  1             2             3
+              ________      ________      ________
+ INTER          0.434         0.968         0.891
+ EXCIT          0.432         0.978         0.812
+ STRON          2.090         0.942         0.824
+ ENTHU          0.441         0.992         0.833
+ PROUD          0.435         0.914         0.792
+ INSPI          0.429         0.973         0.816
+ DETER          0.430         0.948         0.843
+ ATTEN          0.412         0.897         0.969
+ ACTIV          0.424         0.874         0.778
+ ALERT          0.402         0.836         0.989
+
+
+MODIFICATION INDICES
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          0.997         0.000
+ STRON        118.457       150.061         0.000
+ ENTHU         20.533       848.797       104.618         0.000
+ PROUD        137.679        13.862        76.754         1.162         0.000
+ INSPI        114.442        30.247        42.339         1.784         6.106
+ DETER          1.231       153.792       125.763       119.996        33.904
+ ATTEN         63.815        74.169         3.668        20.419        43.938
+ ACTIV         49.414        64.138       638.735        52.421        45.385
+ ALERT         12.689       100.877        14.869        74.019        56.097
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         17.136         0.000
+ ATTEN         46.459         0.148         0.000
+ ACTIV         57.236        57.292        30.227         0.000
+ ALERT         77.671         1.017       883.977         2.726         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         19.563         0.000
+ STRON          5.564         0.222         0.000
+ ENTHU          0.003        53.584         6.226         0.000
+ PROUD         22.171         8.948        22.924         6.808         0.000
+ INSPI          0.014         6.868         1.775         4.519         2.108
+ DETER         26.576        21.118         0.453         1.080         0.374
+ ATTEN         18.493        11.769         0.059         6.902         0.007
+ ACTIV          0.372         0.990        28.931         2.685         0.173
+ ALERT         23.504        15.414         4.189        23.610         0.701
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          1.410         0.000
+ ATTEN         15.105         0.782         0.000
+ ACTIV          0.325         0.001         0.022         0.000
+ ALERT         10.752         0.137       120.933         0.203         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          1.652         0.000
+ STRON        -16.924       -20.872         0.000
+ ENTHU          6.768        47.689       -15.669         0.000
+ PROUD        -19.043         6.621        14.680        -1.724         0.000
+ INSPI         16.971         9.561       -10.629         2.095         4.213
+ DETER         -1.841       -22.555        19.225       -17.917        10.413
+ ATTEN         12.316       -14.549         3.049        -6.866       -11.009
+ ACTIV        -12.794       -15.971        47.612       -12.953        13.234
+ ALERT          6.230       -19.245         6.987       -14.772       -14.148
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          7.218         0.000
+ ATTEN        -11.040         0.654         0.000
+ ACTIV        -14.467        15.216       -10.263         0.000
+ ALERT        -16.193         1.950        53.374         3.514         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -9.489         0.000
+ STRON         -6.893        -1.509         0.000
+ ENTHU          0.101        14.454        -6.551         0.000
+ PROUD        -15.952        11.110        24.816        -7.902         0.000
+ INSPI          0.265         6.407        -4.463         4.383         5.646
+ DETER         12.186       -11.880         2.409        -2.223         2.548
+ ATTEN         13.358       -11.684         1.153        -7.291         0.472
+ ACTIV         -1.925        -3.444        26.054        -4.598         2.351
+ ALERT         19.030       -16.915        12.354       -16.946        -5.894
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -3.212         0.000
+ ATTEN        -13.859         3.379         0.000
+ ACTIV         -2.066         0.110        -0.765         0.000
+ ALERT        -14.795         1.793        71.034         2.969         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         72.536         0.000
+ STRON         85.820        26.006         0.000
+ ENTHU          4.101       194.075        23.920         0.000
+ PROUD         93.470        41.355        31.043         0.029         0.000
+ INSPI        130.431         7.456        10.808        60.372        18.545
+ DETER          7.633        21.249         3.109        12.389        21.391
+ ATTEN        123.401        28.636        46.866         0.102        46.872
+ ACTIV         17.864        29.384       288.486        17.714        18.361
+ ALERT         48.076        13.326        58.367         5.528        75.733
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         71.089         0.000
+ ATTEN         13.334         6.353         0.000
+ ACTIV         20.966         2.843       145.776         0.000
+ ALERT         31.869        14.805       879.178        36.034         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         19.987         0.000
+ STRON          5.871         0.061         0.000
+ ENTHU          0.007        50.476         5.500         0.000
+ PROUD         21.962         9.610        22.742         6.969         0.000
+ INSPI          0.028         6.266         1.629         3.925         2.160
+ DETER         26.705        20.266         0.230         0.707         0.310
+ ATTEN         18.651        11.169         0.011         6.362         0.003
+ ACTIV          0.412         0.685        27.986         2.226         0.124
+ ALERT         23.789        14.375         3.658        22.585         0.771
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          1.211         0.000
+ ATTEN         14.629         0.640         0.000
+ ACTIV          0.265         0.017         0.065         0.000
+ ALERT         10.292         0.064       120.944         0.106         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -17.846         0.000
+ STRON        -15.500        11.184         0.000
+ ENTHU         -3.717        52.606         8.993         0.000
+ PROUD        -15.597        12.466        10.509        -0.287         0.000
+ INSPI         18.308        -6.100        -5.769       -15.197         7.297
+ DETER          4.630        -9.158        -3.927        -6.055         8.524
+ ATTEN         17.102        -9.757       -12.743        -0.508       -11.458
+ ACTIV         -7.894        12.485        44.941         8.274         8.855
+ ALERT         12.199        -7.626       -16.573        -4.263       -16.698
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         14.826         0.000
+ ATTEN         -5.902        -4.500         0.000
+ ACTIV         -8.974        -3.907       -24.289         0.000
+ ALERT        -10.428        -7.913        54.807       -13.986         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -9.522         0.000
+ STRON         -7.048        -0.778         0.000
+ ENTHU          0.148        13.950        -6.054         0.000
+ PROUD        -15.864        11.392        24.575        -7.908         0.000
+ INSPI          0.373         6.065        -4.248         4.050         5.701
+ DETER         12.196       -11.492         1.707        -1.775         2.313
+ ATTEN         13.402       -11.257         0.503        -6.920         0.292
+ ACTIV         -2.019        -2.826        25.443        -4.128         1.983
+ ALERT         19.110       -16.139        11.464       -16.365        -6.160
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -2.967         0.000
+ ATTEN        -13.602         3.049         0.000
+ ACTIV         -1.856        -0.501        -1.314         0.000
+ ALERT        -14.422         1.226        70.780         2.136         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 1 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         51.045         0.000
+ STRON         15.470         4.040         0.000
+ ENTHU          1.101       189.393        14.737         0.000
+ PROUD         41.358         7.216         2.471         4.839         0.000
+ INSPI        165.400        26.800        12.880        69.464        12.780
+ DETER         25.436        45.038        12.958        18.901        16.584
+ ATTEN         14.318         2.090         9.554         3.240        12.963
+ ACTIV          1.862         4.299        70.047         8.115         5.535
+ ALERT          5.968        16.606         0.016         0.398         1.374
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         83.512         0.000
+ ATTEN         15.810         3.649         0.000
+ ACTIV         29.559        10.823        11.880         0.000
+ ALERT         16.615         3.261       126.509        12.942         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         19.715         0.000
+ STRON          5.755         0.077         0.000
+ ENTHU          0.010        50.671         5.527         0.000
+ PROUD         21.773         9.444        22.556         6.990         0.000
+ INSPI          0.039         6.239         1.648         3.978         2.134
+ DETER         26.814        20.333         0.231         0.715         0.316
+ ATTEN         17.476        10.801         0.021         6.339         0.016
+ ACTIV          0.347         0.754        27.710         2.269         0.097
+ ALERT         22.638        14.093         3.865        22.788         0.687
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          1.190         0.000
+ ATTEN         14.712         0.583         0.000
+ ACTIV          0.279         0.015         0.042         0.000
+ ALERT         10.306         0.048       121.080         0.143         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -14.798         0.000
+ STRON         -6.987         4.497         0.000
+ ENTHU         -1.895        49.299         7.226         0.000
+ PROUD        -10.560         5.497        -3.898        -3.877         0.000
+ INSPI         20.880       -12.029        -6.740       -16.599         6.270
+ DETER          8.418       -13.182        -9.700        -7.377         7.765
+ ATTEN        -14.531         3.607         7.079         3.549         7.898
+ ACTIV          2.668         4.885        40.567         5.713        -6.090
+ ALERT         -8.441        10.288        -0.291         1.240        -2.517
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         16.046         0.000
+ ATTEN         -8.032        -4.280         0.000
+ ACTIV        -11.196        -9.010        -8.858         0.000
+ ALERT         -8.107        -3.990       167.850         9.009         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -9.426         0.000
+ STRON         -6.947        -0.871         0.000
+ ENTHU          0.178        13.968        -6.067         0.000
+ PROUD        -15.729        11.285        24.438        -7.919         0.000
+ INSPI          0.439         6.051        -4.268         4.077         5.662
+ DETER         12.183       -11.515         1.713        -1.786         2.334
+ ATTEN         12.869       -10.990         0.679        -6.865         0.696
+ ACTIV         -1.844        -2.964        25.287        -4.168         1.746
+ ALERT         18.484       -15.873        11.698       -16.342        -5.772
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -2.941         0.000
+ ATTEN        -13.548         2.890         0.000
+ ACTIV         -1.904        -0.471        -1.045         0.000
+ ALERT        -14.340         1.057        69.957         2.461         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          0.997         0.000
+ STRON        118.507       149.927         0.000
+ ENTHU         20.723       847.266       104.615         0.000
+ PROUD        137.622        13.879        76.779         1.188         0.000
+ INSPI        114.782        30.066        42.257         1.704         6.115
+ DETER          1.222       153.849       125.815       119.919        33.937
+ ATTEN         63.411        73.923         3.593        19.994        43.877
+ ACTIV         49.395        64.108       638.751        52.438        45.408
+ ALERT         12.480       100.054        14.908        73.932        56.111
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         17.201         0.000
+ ATTEN         46.474         0.146         0.000
+ ACTIV         57.172        57.333        30.324         0.000
+ ALERT         77.217         0.968       882.282         2.716         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         15.460         0.000
+ STRON          5.459         0.022         0.000
+ ENTHU          3.357        21.633         5.387         0.000
+ PROUD         15.369         8.435        26.422        19.240         0.000
+ INSPI          3.437         0.183         0.125         2.177         2.317
+ DETER         30.765        23.193         1.614         0.634         1.378
+ ATTEN          0.001         0.326         6.787         6.923         1.793
+ ACTIV          0.057         0.805        30.636         3.193         0.594
+ ALERT          0.258         7.336         5.510         4.549         0.938
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.095         0.000
+ ATTEN          5.011         0.478         0.000
+ ACTIV          0.001         0.328         0.914         0.000
+ ALERT          2.469        10.504        13.290         0.039         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          1.652         0.000
+ STRON        -16.928       -20.863         0.000
+ ENTHU          6.799        47.645       -15.668         0.000
+ PROUD        -19.039         6.625        14.682        -1.744         0.000
+ INSPI         16.996         9.532       -10.619         2.048         4.216
+ DETER         -1.835       -22.559        19.229       -17.911        10.418
+ ATTEN         12.277       -14.524         3.018        -6.794       -11.001
+ ACTIV        -12.792       -15.967        47.612       -12.955        13.238
+ ALERT          6.178       -19.166         6.996       -14.763       -14.150
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          7.232         0.000
+ ATTEN        -11.041         0.649         0.000
+ ACTIV        -14.459        15.221       -10.279         0.000
+ ALERT        -16.145         1.902        53.322         3.508         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.219         0.000
+ STRON         -6.296         0.432         0.000
+ ENTHU          2.871         9.206        -5.535         0.000
+ PROUD        -12.365         9.941        26.673       -12.282         0.000
+ INSPI          3.722         0.976        -1.145        -2.992         5.776
+ DETER         12.272       -11.620         4.604        -1.591         4.996
+ ATTEN          0.074        -1.082        -7.615         4.049         4.316
+ ACTIV         -0.702        -2.854        26.935        -4.590         4.406
+ ALERT         -1.949         7.436         9.542        -4.831        -4.290
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -0.821         0.000
+ ATTEN         -4.530         1.599         0.000
+ ACTIV         -0.115         2.283        -2.925         0.000
+ ALERT          4.469       -10.342        88.792        -0.833         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         73.170         0.000
+ STRON         85.155        26.177         0.000
+ ENTHU          4.260       196.476        24.326         0.000
+ PROUD         93.292        41.729        30.503         0.024         0.000
+ INSPI        130.520         7.325        10.829        60.678        18.589
+ DETER          7.804        21.462         3.306        12.455        21.262
+ ATTEN        122.857        29.371        46.235         0.120        46.627
+ ACTIV         17.543        29.502       286.349        17.953        18.091
+ ALERT         47.786        13.627        57.434         5.832        75.566
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         71.142         0.000
+ ATTEN         13.425         6.068         0.000
+ ACTIV         20.950         2.940       144.729         0.000
+ ALERT         31.663        14.561       878.444        35.571         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         15.615         0.000
+ STRON          5.778         0.091         0.000
+ ENTHU          3.434        19.822         4.949         0.000
+ PROUD         15.441         9.077        25.932        19.052         0.000
+ INSPI          3.443         0.233         0.180         2.035         2.242
+ DETER         31.191        22.624         1.157         0.447         1.148
+ ATTEN          0.010         0.407         6.761         6.780         1.816
+ ACTIV          0.068         0.608        29.706         2.855         0.444
+ ALERT          0.311         7.244         6.048         4.881         0.842
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.126         0.000
+ ATTEN          4.972         0.571         0.000
+ ACTIV          0.007         0.160         0.866         0.000
+ ALERT          2.538        10.367        11.780         0.018         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -17.922         0.000
+ STRON        -15.450        11.228         0.000
+ ENTHU         -3.791        52.670         9.080         0.000
+ PROUD        -15.583        12.512        10.432        -0.262         0.000
+ INSPI         18.319        -6.033        -5.779       -15.215         7.305
+ DETER          4.681        -9.198        -4.058        -6.071         8.499
+ ATTEN         17.063        -9.878       -12.657        -0.551       -11.426
+ ACTIV         -7.824        12.510        44.957         8.334         8.795
+ ALERT         12.160        -7.704       -16.443        -4.377       -16.676
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         14.831         0.000
+ ATTEN         -5.922        -4.395         0.000
+ ACTIV         -8.973        -3.978       -24.196         0.000
+ ALERT        -10.392        -7.843        54.741       -13.894         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.241         0.000
+ STRON         -6.443         0.873         0.000
+ ENTHU          2.895         8.809        -5.246         0.000
+ PROUD        -12.374        10.257        26.248       -12.140         0.000
+ INSPI          3.724         1.096        -1.365        -2.873         5.674
+ DETER         12.325       -11.393         3.872        -1.325         4.541
+ ATTEN          0.270        -1.202        -7.535         3.985         4.333
+ ACTIV         -0.768        -2.462        26.299        -4.301         3.788
+ ALERT         -2.201         7.358         9.939        -4.989        -4.072
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -0.943         0.000
+ ATTEN         -4.516         1.736         0.000
+ ACTIV         -0.293         1.585        -2.831         0.000
+ ALERT          4.552       -10.245        87.781        -0.559         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 2 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         51.267         0.000
+ STRON         15.506         4.049         0.000
+ ENTHU          1.082       189.563        14.807         0.000
+ PROUD         41.442         7.274         2.458         4.843         0.000
+ INSPI        165.673        26.755        12.912        69.720        12.772
+ DETER         25.490        45.140        12.971        18.877        16.561
+ ATTEN         14.315         2.040         9.473         3.307        13.032
+ ACTIV          1.852         4.296        70.062         8.150         5.532
+ ALERT          5.947        16.746         0.014         0.369         1.394
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         83.520         0.000
+ ATTEN         15.896         3.593         0.000
+ ACTIV         29.614        10.849        11.862         0.000
+ ALERT         16.418         3.308       126.499        12.930         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         15.804         0.000
+ STRON          5.553         0.085         0.000
+ ENTHU          3.234        19.960         4.891         0.000
+ PROUD         15.170         9.066        25.703        19.015         0.000
+ INSPI          3.453         0.238         0.161         2.108         2.302
+ DETER         31.431        22.701         1.167         0.488         1.162
+ ATTEN          0.005         0.422         6.572         6.667         1.896
+ ACTIV          0.046         0.629        29.278         2.821         0.402
+ ALERT          0.271         7.367         5.680         4.590         0.969
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.112         0.000
+ ATTEN          5.028         0.590         0.000
+ ACTIV          0.004         0.164         0.795         0.000
+ ALERT          2.533        10.481        10.958         0.042         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -14.835         0.000
+ STRON         -6.994         4.502         0.000
+ ENTHU         -1.879        49.303         7.244         0.000
+ PROUD        -10.570         5.519        -3.886        -3.879         0.000
+ INSPI         20.896       -12.014        -6.748       -16.623         6.268
+ DETER          8.427       -13.198        -9.705        -7.373         7.760
+ ATTEN        -14.517         3.568         7.054         3.587         7.927
+ ACTIV          2.661         4.883        40.549         5.726        -6.088
+ ALERT         -8.412        10.333        -0.266         1.193        -2.536
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         16.047         0.000
+ ATTEN         -8.059        -4.249         0.000
+ ACTIV        -11.206        -9.021        -8.859         0.000
+ ALERT         -8.057        -4.019       168.251         9.005         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.283         0.000
+ STRON         -6.306         0.841         0.000
+ ENTHU          2.811         8.830        -5.202         0.000
+ PROUD        -12.258        10.246        26.112       -12.109         0.000
+ INSPI          3.732         1.109        -1.289        -2.924         5.752
+ DETER         12.378       -11.423         3.889        -1.384         4.575
+ ATTEN          0.181        -1.221        -7.426         3.953         4.419
+ ACTIV         -0.629        -2.501        26.077        -4.266         3.602
+ ALERT         -2.035         7.430         9.675        -4.871        -4.373
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -0.890         0.000
+ ATTEN         -4.533         1.764         0.000
+ ACTIV         -0.236         1.606        -2.706         0.000
+ ALERT          4.556       -10.325        83.448        -0.859         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 1 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          0.993         0.000
+ STRON        118.176       150.018         0.000
+ ENTHU         20.636       846.929       104.203         0.000
+ PROUD        137.569        13.910        76.462         1.181         0.000
+ INSPI        114.807        30.072        42.249         1.685         6.128
+ DETER          1.220       153.768       125.646       119.918        33.939
+ ATTEN         63.227        73.885         3.651        20.005        43.839
+ ACTIV         49.349        64.029       637.469        52.353        45.397
+ ALERT         12.518       100.059        14.814        73.954        56.104
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         17.223         0.000
+ ATTEN         46.505         0.142         0.000
+ ACTIV         57.120        57.341        30.309         0.000
+ ALERT         77.198         0.975       882.324         2.725         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         17.655         0.000
+ STRON          0.562         5.931         0.000
+ ENTHU          0.748        18.628        16.344         0.000
+ PROUD         12.108        13.340         0.373        14.631         0.000
+ INSPI          3.567         0.237         5.618         6.186         5.076
+ DETER         30.967        19.884         0.249         0.723         2.306
+ ATTEN          7.268         0.114         2.795         5.829         3.874
+ ACTIV          0.100         0.032         3.297         1.145         1.339
+ ALERT          0.423         6.160         1.781         4.822         0.503
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.005         0.000
+ ATTEN          6.321         0.005         0.000
+ ACTIV          0.446         0.751         0.603         0.000
+ ALERT          2.727         6.547        27.533         0.182         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT          1.649         0.000
+ STRON        -16.904       -20.870         0.000
+ ENTHU          6.785        47.636       -15.637         0.000
+ PROUD        -19.036         6.633        14.652        -1.739         0.000
+ INSPI         16.998         9.533       -10.618         2.036         4.221
+ DETER         -1.833       -22.553        19.216       -17.911        10.418
+ ATTEN         12.259       -14.520         3.042        -6.796       -10.996
+ ACTIV        -12.786       -15.958        47.565       -12.944        13.236
+ ALERT          6.187       -19.167         6.974       -14.765       -14.149
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          7.237         0.000
+ ATTEN        -11.045         0.641         0.000
+ ACTIV        -14.452        15.222       -10.277         0.000
+ ALERT        -16.143         1.909        53.323         3.514         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.695         0.000
+ STRON         17.986       -55.366         0.000
+ ENTHU          1.363         9.235        72.800         0.000
+ PROUD        -10.948        12.382       -59.847       -10.456         0.000
+ INSPI          3.791         1.154       -61.359        -5.332         8.564
+ DETER         12.216       -10.801       -14.824        -1.693         6.517
+ ATTEN         -9.938        -0.631       -49.599         3.579         6.872
+ ACTIV          0.925        -0.556      -176.573        -2.654         9.160
+ ALERT          3.185         6.435        51.098        -4.576        -3.247
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.192         0.000
+ ATTEN         -5.075         0.168         0.000
+ ACTIV          2.354         3.460        -2.569         0.000
+ ALERT          4.510        -8.027       160.761         1.874         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 2 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         72.914         0.000
+ STRON         85.220        25.985         0.000
+ ENTHU          4.150       195.140        24.179         0.000
+ PROUD         93.346        41.596        30.598         0.027         0.000
+ INSPI        130.689         7.361        10.857        60.612        18.573
+ DETER          7.725        21.333         3.223        12.417        21.340
+ ATTEN        122.540        29.016        46.216         0.101        46.664
+ ACTIV         17.688        29.456       286.785        17.804        18.252
+ ALERT         47.753        13.417        57.759         5.731        75.581
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         71.122         0.000
+ ATTEN         13.433         6.228         0.000
+ ACTIV         20.983         2.882       145.095         0.000
+ ALERT         31.676        14.713       878.084        35.622         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         17.508         0.000
+ STRON          1.134         7.579         0.000
+ ENTHU          0.882        17.447        16.930         0.000
+ PROUD         12.858        13.687         0.000        14.304         0.000
+ INSPI          3.474         0.255         5.350         5.805         4.734
+ DETER         30.568        19.724         0.341         0.540         2.270
+ ATTEN          6.315         0.116         2.690         5.870         3.320
+ ACTIV          0.031         0.015         0.000         0.979         1.970
+ ALERT          0.363         5.910         1.539         5.012         0.286
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.002         0.000
+ ATTEN          6.209         0.002         0.000
+ ACTIV          0.312         0.646         0.869         0.000
+ ALERT          2.736         6.285        24.494         0.399         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -17.897         0.000
+ STRON        -15.451        11.188         0.000
+ ENTHU         -3.740        52.641         9.048         0.000
+ PROUD        -15.587        12.500        10.441        -0.279         0.000
+ INSPI         18.328        -6.054        -5.784       -15.212         7.302
+ DETER          4.657        -9.176        -4.003        -6.062         8.515
+ ATTEN         17.041        -9.821       -12.653        -0.507       -11.431
+ ACTIV         -7.856        12.504        44.903         8.298         8.831
+ ALERT         12.157        -7.649       -16.486        -4.340       -16.679
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         14.830         0.000
+ ATTEN         -5.924        -4.454         0.000
+ ACTIV         -8.980        -3.937       -24.228         0.000
+ ALERT        -10.395        -7.886        54.746       -13.904         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.642         0.000
+ STRON         64.824      -159.891         0.000
+ ENTHU          1.473         8.896       188.666         0.000
+ PROUD        -11.452        12.746         0.000       -10.552         0.000
+ INSPI          3.737         1.188      -154.168        -5.124         8.428
+ DETER         12.125       -10.713       -43.284        -1.459         6.539
+ ATTEN         -9.252        -0.639      -125.794         3.592         6.519
+ ACTIV          0.528        -0.395         0.000        -2.503        11.317
+ ALERT          2.960         6.334       122.742        -4.676        -2.518
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -0.113         0.000
+ ATTEN         -5.067         0.112         0.000
+ ACTIV          2.009         3.248        -3.143         0.000
+ ALERT          4.572        -7.899       153.355         2.840         0.000
+
+
+     MODIFICATION INDICES FOR ANALYSIS WITH 3 WITHIN FACTOR(S) AND 3 BETWEEN FACTOR(S)
+
+
+
+          WITHIN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         51.268         0.000
+ STRON         15.491         4.028         0.000
+ ENTHU          1.078       189.377        14.823         0.000
+ PROUD         41.470         7.284         2.458         4.838         0.000
+ INSPI        165.784        26.741        12.937        69.693        12.759
+ DETER         25.471        45.070        12.968        18.878        16.543
+ ATTEN         14.344         2.037         9.526         3.303        13.026
+ ACTIV          1.827         4.332        70.211         8.143         5.507
+ ALERT          5.912        16.715         0.017         0.362         1.385
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         83.504         0.000
+ ATTEN         15.865         3.599         0.000
+ ACTIV         29.678        10.896        11.897         0.000
+ ALERT         16.413         3.281       126.336        13.003         0.000
+
+
+          BETWEEN LEVEL MODIFICATION INDICES
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         17.543         0.000
+ STRON          1.247         7.916         0.000
+ ENTHU          0.873        17.637        18.100         0.000
+ PROUD         12.917        13.531         0.000        14.206         0.000
+ INSPI          3.525         0.235         5.524         5.790         4.651
+ DETER         30.672        19.954         0.450         0.541         2.319
+ ATTEN          6.000         0.106         2.968         5.873         3.160
+ ACTIV          0.030         0.025         0.000         0.950         2.214
+ ALERT          0.333         5.849         0.000         4.912         0.253
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER          0.001         0.000
+ ATTEN          6.163         0.001         0.000
+ ACTIV          0.288         0.672         0.957         0.000
+ ALERT          2.647         6.331        23.401         0.439         0.000
+
+
+          WITHIN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT        -14.838         0.000
+ STRON         -6.989         4.491         0.000
+ ENTHU         -1.876        49.306         7.246         0.000
+ PROUD        -10.574         5.524        -3.884        -3.877         0.000
+ INSPI         20.901       -12.013        -6.754       -16.619         6.265
+ DETER          8.424       -13.190        -9.703        -7.373         7.757
+ ATTEN        -14.533         3.564         7.072         3.585         7.925
+ ACTIV          2.643         4.905        40.557         5.724        -6.073
+ ALERT         -8.390        10.325        -0.293         1.182        -2.528
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         16.046         0.000
+ ATTEN         -8.050        -4.253         0.000
+ ACTIV        -11.220        -9.045        -8.873         0.000
+ ALERT         -8.057        -4.002       168.299         9.033         0.000
+
+
+          BETWEEN LEVEL EXPECTED PARAMETER CHANGE
+
+
+           THETA
+              INTER         EXCIT         STRON         ENTHU         PROUD
+              ________      ________      ________      ________      ________
+ INTER          0.000
+ EXCIT         -7.655         0.000
+ STRON        151.637      -368.119         0.000
+ ENTHU          1.468         8.932       438.800         0.000
+ PROUD        -11.542        12.770         0.000       -10.618         0.000
+ INSPI          3.766         1.142      -352.354        -5.118         8.413
+ DETER         12.160       -10.790      -111.179        -1.465         6.652
+ ATTEN         -8.899        -0.609      -296.763         3.604         6.408
+ ACTIV          0.519        -0.510         0.000        -2.489        12.088
+ ALERT          2.805         6.333         0.000        -4.665        -2.392
+
+
+           THETA
+              INSPI         DETER         ATTEN         ACTIV         ALERT
+              ________      ________      ________      ________      ________
+ INSPI          0.000
+ DETER         -0.102         0.000
+ ATTEN         -5.053         0.091         0.000
+ ACTIV          1.944         3.335        -3.315         0.000
+ ALERT          4.517        -7.972       147.258         3.001         0.000
+
+
+DIAGRAM INFORMATION
+
+  Mplus diagrams are currently not available for multilevel analysis.
+  No diagram output was produced.
+
+
+     Beginning Time:  14:03:00
+        Ending Time:  14:03:03
+       Elapsed Time:  00:00:03
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2026 Muthen & Muthen

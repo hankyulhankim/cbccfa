@@ -1,0 +1,316 @@
+---
+title: "CBCCFA"
+author: "Hankyul Kim & Sebastian Castro-Alvarez"
+format: html
+---
+
+## Settings 
+```{r}
+#| label: local-work-directory-setting
+#| include: FALSE
+#setwd("~/Documents/CBCCFA")
+setwd("C:/Users/hahnkim/rdat/CBCCFA")
+```
+
+```{r}
+#| label: load-packages
+#| warning: FALSE
+library(tidyverse)
+library(knitr)
+#install.packages("remotes")
+#Install esmpack forked version. Run only once
+#remotes::install_github("secastroal/esmpack")
+library(esmpack)
+library(misty)
+```
+
+## Data
+Self-reported data from 194 Californian participants where they assessed their emotional state once a day for 100 days. Based on the PANAS scale, the data includes *interested*, *distressed*, *excited*, *upset*, *strong*, *guilty*, *scared*, *hostile*, *enthusiastic*, *proud*, *irritable*, *alert*, *ashamed*, *inspired*, *nervous*, *determined*, *attentive*, *jittery*, *active*, *afraid*. These emotions were measured on a scale from 0 to 100.
+
+```{r}
+#| label: load-data
+ifit <- read.csv("Data/fulledited_affect.csv")
+ifit <- ifit[, c(1, 3:28)]
+names(ifit)[1:6] <- c("ID", "group", "day", "beeptime", 
+                      "ontime", "ontime18")
+names(ifit)[names(ifit) == "disinterested"] <- "distressed"
+col_order <- c("ID", "group", "day", "beeptime", "ontime", "ontime18",
+               "interested", "excited", "strong", "enthusiastic", 
+               "proud", "inspired", "determined", "attentive", 
+               "active", "alert", "distressed", "upset", 
+               "guilty", "scared", "hostile", "irritable", 
+               "ashamed", "nervous", "jittery", "afraid", 
+               "stressed")
+ifit <- ifit[, col_order] 
+
+names(ifit)[-(1:6)] <- substr(names(ifit)[-(1:6)], 1, 5)
+#-(1:6) selects all column names except for the first six
+#  the code takes the names of all columns in ifit from the seventh column onwards and shortens each of their names to the first five characters.
+
+pa <- c("inter", "excit", "stron", "enthu", "proud", 
+        "inspi", "deter", "atten", "activ", "alert")
+na <- c("distr", "upset", "guilt", "scare", "hosti",
+        "irrit", "asham", "nervo", "jitte", "afrai")
+v1 <- c("inter", "excit", "enthu", "inspi")
+
+rm(col_order)
+```
+
+### Preparing data 
+
+```{r}
+#| label: remove-all-missing
+vars_used <- c("inter", "excit", "enthu", "inspi")
+all_missing <- apply(is.na(ifit[, vars_used]), 1, all)
+sum(all_missing)
+#removing rows
+ifit_clean <- ifit[!all_missing, ]
+ids<- unique(ifit_clean$ID) 
+length(ids)
+```
+
+```{r}
+#| label: compliance
+compliance <- calc.nomiss(inter, ID, data = ifit_clean)
+id_exclude <- as.numeric(names(which(compliance < 50)))
+ifit_clean <- ifit_clean[!(ifit_clean$ID %in% id_exclude), ]
+ids<- unique(ifit_clean$ID) 
+length(ids)
+```
+
+```{r}
+#| label: final-data
+ifit_mplus <- na.omit(ifit_clean)
+# removing any rows that contain any missing values 
+ids<- unique(ifit_mplus$ID) 
+id_exclude <- c()
+#check if any of them have zero variance (i.e., no change) in the data for the columns specified by pa and na
+for (i in 1:length(ids)) {
+  tmp <- ifit_mplus[ifit_mplus$ID == ids[i], c(pa, na)]
+  all_sd <- any(apply(tmp, 2, sd) == 0)
+  
+  if (all_sd) {
+    id_exclude <- c(id_exclude, ids[i])
+  }
+}
+rm(i, tmp, all_sd)
+ifit_mplus <- ifit_mplus[!ifit_mplus$ID %in% id_exclude, ]
+ifit_clean <- ifit_clean[!ifit_clean$ID %in% id_exclude, ]
+```
+
+```{r}
+#| label: cleaned data set 
+write.csv(ifit_clean, file = "Data/ifit_clean.csv", row.names = FALSE) 
+dat <- ifit_clean
+```
+
+## Descriptive statistics
+
+The code is originally from Siepe, B. S., Rieble, C. L., Tutunji, R., Rimpler, A., März, J., Proppert, R. K. K., & Fried, E. I. (2025). Understanding ecological-momentary-assessment data: A tutorial on exploring item performance in ecological-momentary-assessment data. Advances in Methods and Practices in Psychological Science, 8(1), Article 25152459241286877. https://doi.org/10.1177/25152459241286877
+
+```{r}
+#| label: loading-packages 
+#| warning: FALSE
+# We first install the package management package pacman
+if (!require("pacman")) install.packages("pacman")
+
+# This function either loads or installs all relevant packages
+pacman::p_load(
+  tidyverse, 
+  here, 
+  ggokabeito,
+  cowplot,
+  lmerTest,
+  treemapify,
+  knitr,
+  colorspace,
+  readr,
+  ggrepel,
+  ggside,
+  kableExtra,
+  moments,
+  sysfonts,
+  showtext,
+  ggrain)
+```
+
+```{R}
+#| label: loading-functions
+# Load the auxiliary functions
+library(here)
+source(here("scripts", "aux_funs.R"))
+```
+
+### Compliance for each item 
+
+```{r}
+#| label: compliance-inter
+compliance_inter <- calc.nomiss(inter, ID, data = dat)
+c(mean = mean(compliance_inter), sd = sd(compliance_inter),
+  median = median(compliance_inter), IQR = quantile(compliance_inter, c(.25, .75)),
+  min = min(compliance_inter), max = max(compliance_inter))
+```
+
+```{r}
+#| label: compliance-inspi
+compliance_inspi <- calc.nomiss(inspi, ID, data = dat)
+c(mean = mean(compliance_inspi), sd = sd(compliance_inspi),
+  median = median(compliance_inspi), IQR = quantile(compliance_inspi, c(.25, .75)),
+  min = min(compliance_inspi), max = max(compliance_inspi))
+```
+
+```{r}
+#| label: compliance-enthu
+compliance_enthu <- calc.nomiss(enthu, ID, data = dat)
+c(mean = mean(compliance_enthu), sd = sd(compliance_enthu),
+  median = median(compliance_enthu), IQR = quantile(compliance_enthu, c(.25, .75)),
+  min = min(compliance_enthu), max = max(compliance_enthu))
+```
+
+```{r}
+#| label: compliance-excit
+compliance_excit <- calc.nomiss(excit, ID, data = dat)
+c(mean = mean(compliance_excit), sd = sd(compliance_excit),
+  median = median(compliance_excit), IQR = quantile(compliance_excit, c(.25, .75)),
+  min = min(compliance_excit), max = max(compliance_excit))
+```
+
+```{r}
+#| label: data-format-transformation
+dat_long <- dat %>%
+  pivot_longer(cols = c(inspi, inter, excit, enthu),
+               names_to = "item",
+               values_to = "answer_id")
+```
+
+```{r}
+#| label: iStats
+df_desc <- dat_long %>%
+  # filter for relevant variables
+  #filter(item %in% vars) %>%  
+  # calculate person- and item-specific summaries
+  group_by(ID, item) %>%
+  summarize(
+    imean = mean(answer_id, na.rm = TRUE),
+    imed = median(answer_id, na.rm = TRUE),
+    isd = sd(answer_id, na.rm = TRUE),
+    iskew = moments::skewness(answer_id, na.rm = TRUE),
+    irmssd = psych::rmssd(answer_id, na.rm = TRUE),
+    imin = min(answer_id, na.rm = TRUE),
+    imax = max(answer_id, na.rm = TRUE),
+  )
+```
+
+```{r}
+#| label: printing-output-iMeans
+t1_data <- df_desc %>%
+  group_by(item) %>%
+  select(-ID) %>%
+  filter(!is.nan(iskew)) %>%
+  summarize(across(everything(),
+                   list(mean = mean, sd = sd),
+                   .names = "{.col}_{.fn}")) %>%
+  mutate(across(-item, ~ round(., 2))) %>%
+  mutate(
+    iMean   = paste0(format(imean_mean,  nsmall = 2), " (", format(imean_sd,  nsmall = 2), ")"),
+    iMedian = paste0(format(imed_mean,   nsmall = 2), " (", format(imed_sd,   nsmall = 2), ")"),
+    iSD     = paste0(format(isd_mean,    nsmall = 2), " (", format(isd_sd,    nsmall = 2), ")"),
+    iSkew   = paste0(format(iskew_mean,  nsmall = 2), " (", format(iskew_sd,  nsmall = 2), ")"),
+    iRMSSD  = paste0(format(irmssd_mean, nsmall = 2), " (", format(irmssd_sd, nsmall = 2), ")"),
+    imin    = paste0(format(imin_mean,  nsmall = 2), " (", format(imin_sd,  nsmall = 2), ")"),
+    imax    = paste0(format(imax_mean, nsmall = 2), " (", format(imax_sd, nsmall = 2), ")")
+  ) %>%
+  select(item, iMean, iMedian, iSD, iSkew, iRMSSD, imin, imax)
+
+t1_data
+```
+
+```{r}
+#| label: fixing-median-order-for-plot
+#| warning: FALSE
+#median order fix
+item_order <- dat_long %>%
+  group_by(ID, item) %>%
+  summarize(imean = mean(answer_id, na.rm = TRUE), .groups = "drop") %>%
+  group_by(item) %>%
+  summarize(med = median(imean, na.rm = TRUE)) %>%
+  arrange(med) %>%
+  pull(item)
+```
+
+```{r}
+#| label: raincloud-plot
+#| warning: FALSE
+library(ggdist)
+palette_okabe_enhanced <- c(ggokabeito::palette_okabe_ito(order = c(5,1,3,4,2,6,7,8,9)), "#882E72")
+#revised
+plot_rc <- df_desc %>%
+  mutate(item = factor(item, levels = item_order)) %>%
+  ggplot(aes(x = item, y = imean, fill = item, color = item)) +
+  geom_raincloud() +
+  # use our color palette
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+  scale_fill_manual(values = palette_okabe_enhanced[1:4]) +
+  scale_color_manual(values = palette_okabe_enhanced[1:4]) +
+  # remove legend
+  theme(legend.position = "none") +
+  labs(
+    x = "",
+    y = "iMean"
+  )
+plot_rc
+```
+
+## Cluster bias testing - LRT
+
+```{r}
+#| label: prepare-mplus-data
+#| warning: FALSE
+#| output: FALSE
+library(MplusAutomation)
+prepareMplusData(ifit_clean[, c("ID", "day", pa, na)], 
+                 filename  = "Mplus/ifit.dat", 
+                 writeData = "always")
+```
+
+```{r}
+#| label: read-model-output
+config_out <- "Mplus/ifit_cb_cmi.out"
+scalar_out <- "Mplus/ifit_cb_smi.out"
+config <- readModels(config_out)
+scalar <- readModels(scalar_out)
+```
+
+```{r}
+#| label: extract-summaries
+s_config <- config$summaries
+s_scalar <- scalar$summaries
+```
+
+```{r}
+#| label: LL-free-parameters
+L_config <- s_config$LL
+P_config <- s_config$Parameters
+L_scalar <- s_scalar$LL
+P_scalar <- s_scalar$Parameters
+```
+
+```{r}
+#| label: regular-LRT
+LR <- -2 * (L_scalar - L_config)
+df <- P_config - P_scalar
+p_value <- pchisq(LR, df = df, lower.tail = FALSE)
+
+cat("Likehood ratio test (scalar vs. configural)\n")
+cat("LR =", round(LR, 2), ", df =", df, ", p =", format.pval(p_value), "\n\n")
+```
+
+```{r}
+#| label: delta-cfi-rmsea
+# Changes in CFI and RMSEA
+delta_CFI   <- s_scalar$CFI - s_config$CFI
+delta_RMSEA <- s_scalar$RMSEA_Estimate - s_config$RMSEA_Estimate
+
+cat("Delta CFI   =", round(delta_CFI, 3), "\n")
+cat("Delta RMSEA =", round(delta_RMSEA, 3), "\n")
+```
